@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>If They're Here: write once to someone missing after a disaster</title>
+<meta name="description" content="Write one card. Every shelter and hospital takes it and gives the same answer. The person you love decides whether to write back.">
+<meta name="theme-color" content="#c3d8ec">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="card.css">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<p class="rehearsal"><span><b>Rehearsal.</b> The flood, the four places and the people in them are invented.</span> <a href="both.html">See both sides</a></p>
+
+<header class="top">
+  <a class="name" href="./">If They’re Here</a>
+  <nav><a href="try.html">Try to find out</a><a href="join.html">For shelters</a></nav>
+</header>
+
+<main id="write" data-step="write">
+  <section class="say" aria-labelledby="title">
+    <h1 id="title">Write to them once.</h1>
+    <p class="lead" id="lead">Every shelter and hospital will take your card. If they are there, they will read it, and they choose whether to answer.</p>
+
+    <div id="agent-app" class="helper">
+      <div data-ns-slot="chat"></div>
+      <div class="starts" id="starts" aria-label="Examples">
+        <button type="button" data-say="My sister Elena Marković was in the lower town when the flood came. She is 34. Tell her we are all at Aunt Vera's and Mum is fine. I'm Danilo.">I’m looking for my sister</button>
+        <button type="button" data-say="أبحث عن أخي يوسف حداد، عمره حوالي 30. قل له إن ليلى والأولاد بخير وننتظره عند خالي سمير. أنا سمر، أخته.">أبحث عن أخي</button>
+        <button type="button" data-say="Busco a mi padre, Tomás Reyes, tiene 72 años y es diabético. Dile que Lucía ya viene en camino con su insulina. Soy su hija Lucía.">Busco a mi padre</button>
+      </div>
+      <details class="behind" id="behind">
+        <summary>About the helper</summary>
+        <p>It writes on the card for you, and it can ask the four places what helps them. An AI model run by Cloudflare reads what you say to it, and this site pays for it. It cannot look anyone up, because no place lets it. If you would rather not use it, write on the card yourself.</p>
+        <div data-ns-slot="settings"></div>
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="agents"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="desk" aria-label="Your card">
+    <form class="card" id="card" autocomplete="off" novalidate>
+      <div class="card-turn">
+        <div class="face front">
+          <div class="card-top">
+            <p class="card-kind">Family message <span id="card-state">Not sent yet</span></p>
+            <ol class="stamps" id="stamps" aria-label="The four places"></ol>
+          </div>
+          <div class="row"><label for="f-name">To</label><input id="f-name" name="name" maxlength="80" placeholder="Their full name"><label for="f-age">about</label><input id="f-age" name="age" inputmode="numeric" maxlength="3" aria-label="Age, roughly"><span>years old</span></div>
+          <div class="row"><label for="f-aka">also written</label><input id="f-aka" name="aka" maxlength="240" placeholder="nicknames, other spellings"></div>
+          <div class="row"><label for="f-note">known by</label><input id="f-note" name="note" maxlength="140" placeholder="glasses, a scar, what they wore"></div>
+          <div class="message">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" maxlength="280" rows="3"></textarea>
+            <div class="words" id="words"><ol aria-hidden="true"></ol><output for="f-message">25 words left</output></div>
+          </div>
+          <div class="row"><label for="f-from">From</label><input id="f-from" name="from" maxlength="60" placeholder="Your name"><label for="f-is">their</label><input id="f-is" name="is" maxlength="40" placeholder="sister, friend"></div>
+        </div>
+        <div class="face back" id="back" aria-live="polite">
+          <p class="card-kind" id="back-to"></p>
+          <h2 id="back-says"></h2>
+          <p class="their-words" id="back-words" dir="auto"></p>
+          <p class="reach" id="back-reach"></p>
+          <p class="card-foot">This came from one of the four places. Nobody can see which one, not even us.</p>
+        </div>
+      </div>
+    </form>
+
+    <div class="under" id="under-write">
+      <button type="button" class="main" id="send">Give this card to all four places</button>
+      <p class="hint" id="hint" role="status"></p>
+    </div>
+
+    <div class="under" id="under-sent" hidden>
+      <p class="answer" id="answer" role="status"></p>
+      <ul class="took" id="took"></ul>
+      <p id="wait-text">All four gave that same answer. They give it to everyone, so nobody can use a card to find out where someone is. It also means silence is not bad news: they may be asleep, or not ready, or somewhere else.</p>
+      <p class="acts"><button type="button" class="quiet" id="look">Look for a reply now</button><button type="button" class="quiet" id="keep">Copy a link to this card</button><button type="button" class="quiet" id="another">Write another card</button></p>
+      <p class="hint" id="wait-hint" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Made for the Open Agentic Web Challenge. <a href="https://github.com/Gacaca6/if-theyre-here">Code and tests</a>. Not connected to any relief organisation. After a real disaster, use the <a href="https://familylinks.icrc.org/">Family Links Network</a>.</p>
+</footer>
+</body>
+</html>

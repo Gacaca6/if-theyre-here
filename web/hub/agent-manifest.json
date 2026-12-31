@@ -1,0 +1,12 @@
+{
+  "brand": "If They're Here",
+  "networks": [{ "name": "if_theyre_here", "front_man": "card_helper", "hocon": "./if_theyre_here.network.json", "description": "I write your card to someone missing and give it to every shelter and hospital.", "tags": ["agentified-website", "disaster-relief", "privacy"], "sample_queries": ["My sister Elena was in the lower town. She is 34. Tell her we are all at Aunt Vera's.", "Ask the places what would help them find her."] }],
+  "llm_router": { "base_url": "{{FINDER_URL}}/v1", "publisher_funded": true, "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": {{PARTNER_ORIGINS}},
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Asks only the four places that take cards, and never names anyone." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "if_theyre_here", "front_man": "card_helper", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host." },
+  "theme": { "primary": "#23376b" },
+  "linking": { "protocol": "nsdeploy-link/v1", "exports": [{ "network": "if_theyre_here", "front_man": "card_helper", "aliases": ["if_theyre_here", "card_helper"], "url": "if_theyre_here" }], "imports": [], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["read_card", "write_card", "send_card"] }
+}

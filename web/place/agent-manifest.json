@@ -1,0 +1,12 @@
+{
+  "brand": "{{NAME}}",
+  "networks": [{ "name": "{{NETWORK}}", "front_man": "front_desk", "hocon": "./{{NETWORK}}.network.json", "description": "I can tell you how cards reach people here, and help you answer one.", "tags": ["agentified-website", "disaster-relief", "privacy"], "sample_queries": ["What helps you pass a card to the right person?", "How do cards reach people?"] }],
+  "llm_router": { "base_url": "{{FINDER_URL}}/v1", "publisher_funded": true, "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Local agents and this page's actions only." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "{{NETWORK}}", "front_man": "front_desk", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host." },
+  "theme": { "primary": "#23376b" },
+  "linking": { "protocol": "nsdeploy-link/v1", "exports": [{ "network": "{{NETWORK}}", "front_man": "front_desk", "aliases": ["{{NETWORK}}", "front_desk"], "url": "{{NETWORK}}" }], "imports": [], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["read_place", "read_my_card", "send_reply"] }
+}

@@ -1,0 +1,73 @@
+/* The card. It looks the same on every site, because it is the same card. */
+@font-face { font-family: Familjen; src: url(fonts/familjen.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: Familjen; src: url(fonts/familjen-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Familjen; src: url(fonts/familjen-vi.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+:root {
+  --card-font: Familjen, "Segoe UI", "Noto Sans", "Noto Sans Arabic", system-ui, sans-serif;
+  --paper: oklch(0.985 0.008 240);
+  --print: oklch(0.31 0.075 262);
+  --faint: oklch(0.31 0.075 262 / 0.3);
+  --pen: oklch(0.44 0.235 266);
+  --answer: oklch(0.89 0.185 97);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card { position: relative; perspective: 2200px; font-family: var(--card-font); color: var(--print); container-type: inline-size; }
+.card-turn { display: grid; transform-style: preserve-3d; transition: transform 900ms var(--out); }
+.card.turned .card-turn { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1; backface-visibility: hidden; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0;
+  padding: clamp(1.1rem, 4.6cqi, 2.1rem); border-radius: 3px; background: var(--paper);
+  box-shadow: 0 1px 0 oklch(0.31 0.075 262 / 0.22), 0 22px 44px -26px oklch(0.31 0.075 262 / 0.6);
+}
+.face::after { content: ""; position: absolute; inset: clamp(0.4rem, 1.5cqi, 0.65rem); border: 1px solid var(--faint); border-radius: 2px; pointer-events: none; }
+.back { background: var(--answer); transform: rotateY(180deg); }
+.card:not(.turned) .back, .card.turned .front { visibility: hidden; transition: visibility 0s 450ms; }
+.card.turned .back, .card:not(.turned) .front { visibility: visible; transition: visibility 0s 200ms; }
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; min-height: 4.6rem; }
+.card-kind { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.card-kind span { display: block; font-weight: 400; font-size: 0.86rem; letter-spacing: 0; margin-top: 0.25rem; }
+
+/* One stamp for each place. Every place marks its stamp the same way, whoever is there. */
+.stamps { display: flex; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+.stamp { position: relative; width: clamp(2.5rem, 10.5cqi, 3.5rem); aspect-ratio: 5 / 6; }
+.stamp > svg { display: block; width: 100%; height: 100%; }
+.stamp .mark { position: absolute; inset: 12% -26% auto auto; width: 118%; height: auto; overflow: visible; color: var(--print); opacity: 0; transform: rotate(-9deg) scale(1.5); }
+.stamp.taken .mark { opacity: 0.9; transform: rotate(-9deg); transition: transform 260ms cubic-bezier(0.5, 0, 0.2, 1), opacity 80ms; }
+
+.row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; padding-top: 0.55rem; }
+.row > label, .row > span { font-size: 0.95rem; }
+.card input, .card textarea, .written {
+  font: 500 1.16rem/1.45 var(--card-font); color: var(--pen); background: none; border: 0; border-radius: 0; padding: 0.1rem 0.1rem; margin: 0; min-width: 0;
+}
+.card input { flex: 1 1 8rem; height: 2rem; border-bottom: 1px solid var(--faint); }
+.card input[name="name"] { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.015em; height: 2.4rem; flex-basis: 11rem; }
+.card input[name="age"] { flex: 0 0 2.4rem; text-align: center; }
+.card ::placeholder { color: oklch(0.5 0.06 262); opacity: 1; font-weight: 400; }
+.card input:focus-visible, .card textarea:focus-visible { outline: 0; border-bottom-color: var(--pen); box-shadow: 0 1px 0 var(--pen); }
+.card .wrong { border-bottom-color: var(--pen); background: oklch(0.44 0.235 266 / 0.09); }
+
+.message { margin-top: 0.9rem; }
+.message label { font-size: 0.95rem; }
+.card textarea {
+  display: block; width: 100%; box-sizing: border-box; resize: none; height: calc(3 * 2.3rem); overflow: auto; font-size: 1.28rem; line-height: 2.3rem; padding: 0 0.1rem;
+  background: repeating-linear-gradient(transparent 0 calc(2.3rem - 1px), var(--faint) calc(2.3rem - 1px) 2.3rem) local;
+}
+/* 25 small boxes, one for each word a card can hold. */
+.words { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.55rem; font-size: 0.86rem; min-height: 1.3rem; }
+.words ol { flex: 1; display: grid; grid-template-columns: repeat(25, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; max-width: 22rem; }
+.words li { height: 0.5rem; border: 1px solid var(--faint); border-radius: 1px; transition: background 160ms; }
+.words li.used { background: var(--pen); border-color: var(--pen); }
+.words output { font-variant-numeric: tabular-nums; }
+.words.over output { font-weight: 700; color: var(--pen); }
+
+.back h2 { font-size: clamp(2.3rem, 11cqi, 4.4rem); line-height: 0.95; letter-spacing: -0.045em; font-weight: 700; margin: auto 0 0.6rem; text-wrap: balance; }
+.back .their-words { font-size: clamp(1.2rem, 4.2cqi, 1.6rem); line-height: 1.35; margin: 0 0 auto; font-weight: 500; overflow-wrap: anywhere; }
+.back .reach { margin: 1rem 0 0; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+.back .card-foot { margin: 1.2rem 0 0; font-size: 0.95rem; max-width: 44ch; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-turn, .stamp .mark, .stamp.taken .mark, .words li { transition-duration: 1ms; }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="{{THEME}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff desk, {{NAME}}</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="card.css"><link rel="stylesheet" href="place.css">
+<script type="module" src="desk.js"></script>
+</head>
+<body class="desk-page">
+<p class="rehearsal"><b>Rehearsal.</b> A real desk needs a staff sign-in. This place and the people in it are invented.</p>
+<header class="top"><div><p class="kind">Staff desk</p><h1>{{NAME}}</h1></div><a href="./" id="to-front">Front page</a></header>
+<main>
+  <section><h2>Who may have a card waiting</h2>
+    <p>You see that a card may fit someone, so you can bring them a phone. You never see who wrote it or what it says.</p>
+    <table class="guests"><thead><tr><th>Name</th><th>Where</th><th>Speaks</th><th>Card</th></tr></thead><tbody id="guests"></tbody></table>
+  </section>
+  <form id="check-in" class="check-in"><h2>Check someone in</h2>
+    <label for="n">Name, as they say it</label><input id="n" name="name" required maxlength="80" autocomplete="off">
+    <label for="a">Age, roughly</label><input id="a" name="age" inputmode="numeric" maxlength="3" autocomplete="off">
+    <label for="l">Speaks</label><input id="l" name="language" maxlength="40" autocomplete="off">
+    <label for="s">Where they are sleeping</label><input id="s" name="spot" maxlength="40" autocomplete="off">
+    <button class="main">Check in and print a slip</button><p class="hint" id="slip-out" role="status"></p>
+  </form>
+</main>
+</body>
+</html>

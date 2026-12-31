@@ -1,0 +1,101 @@
+:root {
+  --sky: oklch(0.868 0.044 246);
+  --sky-deep: oklch(0.8 0.062 248);
+  color: var(--print); background: var(--sky);
+  font: 400 1.06rem/1.5 var(--card-font);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 2px; }
+[hidden] { display: none !important; }
+.rehearsal { margin: 0; padding: 0.5rem clamp(1rem, 4vw, 3.5rem); background: var(--print); color: var(--paper); font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; justify-content: space-between; }
+.rehearsal :focus-visible { outline-color: var(--paper); }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem clamp(1rem, 4vw, 3.5rem) 0; }
+.name { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; text-decoration: none; }
+.top nav { display: flex; gap: 1.3rem; font-size: 0.98rem; }
+main { flex: 1; }
+
+#write { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5.5rem); padding: clamp(1.4rem, 4.5vh, 3.4rem) clamp(1rem, 4vw, 3.5rem) 3rem; max-width: 92rem; width: 100%; margin: 0 auto; align-items: start; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 0.94; letter-spacing: -0.05em; font-weight: 700; margin: 0; text-wrap: balance; }
+.lead { font-size: clamp(1.08rem, 1.35vw, 1.24rem); line-height: 1.42; margin: 1.1rem 0 1.5rem; max-width: 37ch; text-wrap: pretty; }
+.desk { max-width: 46rem; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+.main { background: var(--print); color: var(--paper); border: 0; border-radius: 3px; font-weight: 600; font-size: 1.13rem; padding: 0.95rem 1.5rem; transition: background 140ms, transform 140ms var(--out); }
+.main:hover { background: var(--pen); }
+.main:active { transform: scale(0.985); }
+.main:disabled { opacity: 0.6; cursor: default; background: var(--print); }
+.quiet { background: none; border: 0; padding: 0.55rem 0; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+.quiet:hover { text-decoration-thickness: 2px; }
+.under { margin-top: 1.4rem; }
+.hint { margin: 0.7rem 0 0; min-height: 1.5rem; }
+.answer { font-size: clamp(1.5rem, 2.5vw, 2.15rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700; margin: 0 0 0.9rem; max-width: 22ch; }
+.took { list-style: none; margin: 0 0 1rem; padding: 0; border-top: 1px solid var(--faint); }
+.took li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.42rem 0; border-bottom: 1px solid var(--faint); font-size: 1rem; }
+.took span:last-child { white-space: nowrap; }
+#under-sent > p { max-width: 58ch; }
+.acts { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0.6rem 0 0; }
+.foot { padding: 1.4rem clamp(1rem, 4vw, 3.5rem) 1.8rem; font-size: 0.92rem; border-top: 1px solid var(--faint); }
+.foot p { margin: 0; max-width: 90ch; }
+
+/* The helper: the site's own look over the runtime's chat. */
+#agent-app { --ns-font: var(--card-font); --ns-fg: var(--print); --ns-primary: oklch(0.31 0.075 262); --ns-muted: var(--print); --ns-border: var(--faint); --ns-bg: transparent; --ns-panelbg: transparent; display: block; }
+#agent-app .ns-chat { min-height: 0; height: auto; border: 0; background: none; padding: 0; display: flex; flex-direction: column; border-radius: 0; box-shadow: none; }
+#agent-app .ns-msgs { background: none; border: 0; padding: 0; max-height: min(44vh, 25rem); min-height: 0; overflow: auto; gap: 0.9rem; display: flex; flex-direction: column; scrollbar-width: thin; }
+#agent-app .ns-msg { background: none; border: 0; border-radius: 0; padding: 0; max-width: 46ch; font-size: 1.1rem; line-height: 1.45; color: var(--print); align-self: flex-start; text-align: start; box-shadow: none; unicode-bidi: plaintext; }
+#agent-app .ns-msg.user { color: var(--pen); font-weight: 500; padding-inline-start: 1.1rem; align-self: flex-start; }
+#agent-app .ns-msg p { margin: 0 0 0.5rem; }
+#agent-app .ns-msg p:last-child { margin: 0; }
+#agent-app .ns-action-status, #agent-app .ns-devtoggle + *:empty { display: none; }
+#agent-app .ns-turn-status { opacity: 0.85; display: flex; align-items: center; gap: 0.6rem; }
+#agent-app .ns-inputbar, #agent-app .ns-chat form { display: flex; }
+#agent-app .ns-input { flex: 1 1 14rem; min-width: 0; height: 3.4rem; font: 500 1.12rem var(--card-font); color: var(--pen); background: var(--paper); border: 1.5px solid var(--print); border-radius: 3px; padding: 0 1rem; }
+#agent-app .ns-input::placeholder { color: oklch(0.45 0.06 262); font-weight: 400; opacity: 1; }
+#agent-app .ns-input:focus-visible { outline: 3px solid var(--pen); outline-offset: 1px; }
+#agent-app .ns-send { height: 3.4rem; font: 600 1.08rem var(--card-font); background: var(--print); color: var(--paper); border: 0; border-radius: 3px; padding: 0 1.3rem; }
+#agent-app .ns-send:hover { background: var(--pen); }
+#agent-app #ns-newchat { display: none; }
+#agent-app .ns-consent { background: var(--paper); border-radius: 3px; padding: 1rem 1.1rem; max-width: 30rem; width: 100%; align-self: stretch; }
+#agent-app .ns-consent-title { font-size: 1.1rem; font-weight: 700; }
+#agent-app .ns-consent-sub { font: 400 0.95rem/1.4 var(--card-font); color: var(--print); margin: 0.3rem 0; }
+#agent-app .ns-consent-req { font-size: 1.05rem; font-style: normal; color: var(--print); margin: 0.4rem 0 0.8rem; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { font: 600 1rem var(--card-font); border-radius: 3px; padding: 0.6rem 1rem; background: var(--print); color: var(--paper); }
+#agent-app .ns-consent-actions button.ghost { background: none; color: var(--print); border: 1px solid var(--print); }
+#agent-app .ns-consent-done { color: var(--print); font-weight: 500; }
+#agent-app .ns-chat > .ns-status, #agent-app .ns-hint-row { display: none; }
+.starts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin-top: 0.7rem; }
+.starts button { background: none; border: 0; padding: 0.45rem 0; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; font-size: 1.02rem; }
+.starts button:hover { color: var(--pen); }
+.behind { margin-top: 1.1rem; font-size: 0.98rem; }
+.behind summary { cursor: pointer; width: fit-content; padding: 0.3rem 0; }
+.behind p { max-width: 50ch; margin: 0.5rem 0 1rem; }
+.behind :is(select, input) { font: 400 1rem var(--card-font); border: 1px solid var(--print); border-radius: 3px; padding: 0.5rem; background: var(--paper); color: var(--print); max-width: 100%; }
+.behind button { font: 500 0.95rem var(--card-font); border-radius: 3px; }
+.behind [data-ns-slot="header"] { margin-top: 1rem; }
+.behind .ns-header { border: 0; padding: 0; flex-wrap: wrap; }
+
+dialog { border: 0; padding: 0; border-radius: 3px; background: var(--paper); color: var(--print); width: min(33rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); font: 400 1.05rem/1.45 var(--card-font); }
+dialog::backdrop { background: oklch(0.31 0.075 262 / 0.55); }
+dialog .sheet { padding: clamp(1.2rem, 5vw, 2rem); }
+dialog h2 { font-size: 1.75rem; line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 0.7rem; outline: 0; }
+dialog blockquote { margin: 1rem 0; color: var(--pen); font-weight: 500; font-size: 1.15rem; }
+dialog .choices { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; align-items: center; margin-top: 1.2rem; }
+
+/* Where the visitor is in the journey decides what leads on a small screen. */
+@media (max-width: 860px) {
+  #write { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-top: 1.2rem; }
+  .lead { margin: 0.8rem 0 1.1rem; }
+  #write[data-step="sent"] .desk, #write[data-step="answered"] .desk { order: -1; }
+  #write:not([data-step="write"]) .lead, #write:not([data-step="write"]) .starts { display: none; }
+  .top nav { gap: 1rem; font-size: 0.95rem; }
+  .main { width: 100%; }
+}
+@media (max-width: 420px) {
+  .card-top { flex-direction: column-reverse; gap: 0.7rem; }
+  .card .face { padding: 1.25rem 1.15rem; }
+  .stamps { align-self: flex-end; }
+}

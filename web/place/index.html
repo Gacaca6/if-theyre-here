@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="{{THEME}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>{{NAME}}</title>
+<meta name="description" content="{{LINE}}">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="card.css">
+<link rel="stylesheet" href="place.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<p class="rehearsal"><b>Rehearsal.</b> This place and the people in it are invented.</p>
+<header class="top">
+  <div><p class="kind">{{KIND}}</p><h1>{{NAME}}</h1></div>
+  <a href="desk.html" id="to-desk">Staff desk</a>
+</header>
+<main>
+  <section id="arrive" class="arrive">
+    <p class="lead">{{LINE}}</p>
+    <form id="slip-form" class="slip">
+      <label for="slip">Staying with us? Type the letters on your slip to see your cards.</label>
+      <div><input id="slip" name="slip" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-2345"><button type="submit" class="main">Show my cards</button></div>
+      <p class="hint" id="slip-hint" role="status"></p>
+      <p class="try">For the rehearsal: <span id="slips"></span></p>
+    </form>
+    <dl id="facts" class="facts"></dl>
+  </section>
+
+  <section id="cards" class="cards" hidden aria-live="polite">
+    <p class="whose"><span id="whose"></span> <button type="button" class="quiet" id="leave">Put my slip away</button></p>
+    <div id="pile"></div>
+  </section>
+
+  <section class="talk" aria-label="Helper">
+    <h2 id="talk-title">Ask us something</h2>
+    <div id="agent-app">
+      <div data-ns-slot="chat"></div>
+      <div class="starts" id="starts"></div>
+      <details class="behind">
+        <summary>About the helper</summary>
+        <p>An AI model run by Cloudflare reads what you say here, and the finder pays for it. It can read a card aloud in your language once you have opened that card. It cannot see who else is here, and it sends nothing unless you press a button.</p>
+        <div data-ns-slot="settings"></div><div data-ns-slot="header"></div><div data-ns-slot="agents"></div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="foot"><p>We take cards from <a href="{{FINDER_URL}}">If They’re Here</a>. We never say who is with us.</p></footer>
+</body>
+</html>
