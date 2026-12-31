@@ -50,9 +50,12 @@ jobs:
           rate=$(python -c "import json;print(int(9.2*8*1000/json.load(open('film/cues.json'))['end']-130))")
           ls -la done.mp4; if [ $(stat -c%s done.mp4) -gt 9700000 ]; then for p in 1 2; do ffmpeg -y -v error -i done.mp4 -c:v libx264 -preset slow -b:v ${rate}k -pass $p -tune animation -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart upload.mp4; done; else cp done.mp4 upload.mp4; fi
           ffprobe -v error -show_entries format=duration,size:stream=width,height,avg_frame_rate -of csv=p=0 upload.mp4; ffmpeg -i upload.mp4 -af ebur128 -f null - 2>&1 | tail -9 | grep -E "I:|LRA:"
-          mkdir -p final; mv upload.mp4 film/film.srt film/cues.json final/; mkdir s; ffmpeg -v error -i final/upload.mp4 -vf "fps=1/2,scale=480:-1,tile=8x7" -frames:v 1 final/sheet.jpg
+          mkdir -p final; mv upload.mp4 final/; mkdir check; mv film/film.srt film/cues.json check/; ffmpeg -v error -i final/upload.mp4 -vf "fps=1/2,scale=480:-1,tile=7x7" -frames:v 1 check/sheet.jpg
+          for t in 21 34.4 61 75 80.5 90.5; do ffmpeg -v error -ss $t -i final/upload.mp4 -frames:v 1 -q:v 3 check/at-$t.jpg; done
       - uses: actions/upload-artifact@v4
         with: { name: film, path: final, retention-days: 14, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: check, path: check, retention-days: 14 }
   heard:
     needs: join
     runs-on: ubuntu-latest
@@ -60,4 +63,4 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: film }
-      - run: pip install -q faster-whisper requests && python -c "from faster_whisper import WhisperModel as W; [print(round(s.start,1), s.text) for s in W('small.en',compute_type='int8').transcribe('upload.mp4')[0]]"
+      - run: pip install -q faster-whisper requests "av<15" && python -c "from faster_whisper import WhisperModel as W; [print(round(s.start,1), s.text) for s in W('small.en',compute_type='int8').transcribe('upload.mp4')[0]]"
