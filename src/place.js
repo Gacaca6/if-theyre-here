@@ -62,7 +62,7 @@ async function cardsFor(guest, inbox, guestList) {
   });
 }
 
-const REPLIES = { safe: "I'm safe.", contact: "I'm safe. Here is how to reach me." };
+const REPLIES = { safe: "I’m safe.", contact: "I’m safe. Here is how to reach me." };
 
 async function guestDesk(path, request, inbox, guestList) {
   const sent = (await body(request)) || {};

@@ -132,6 +132,7 @@ export class Guest {
     const draft = this.drafts.get(card.id) || {};
     const words = el("textarea", { rows: 2, id: `w-${card.id}`, maxLength: 280, value: draft.text || "", dir: "auto" });
     const reach = el("input", { type: "text", id: `r-${card.id}`, maxLength: 120, value: draft.reach || "", dir: "auto" });
+    reach.setAttribute("aria-describedby", `b-${card.id}`);
     const keep = () => this.drafts.set(card.id, { text: words.value, reach: reach.value });
     words.addEventListener("input", keep);
     reach.addEventListener("input", keep);
@@ -144,6 +145,7 @@ export class Guest {
       el("p", { textContent: "You don’t have to. If you do, they learn that you are alive and in one of four places, but not which one. If you don’t, they see nothing at all." }),
       el("label", { htmlFor: words.id, textContent: "Your own words, if you like" }), words,
       el("label", { htmlFor: reach.id, textContent: "How they can reach you, only if you want that" }), reach,
+      el("p", { className: "beware", id: `b-${card.id}`, textContent: "Naming this place, or your spot in it, tells them where you are. A phone number or somebody you both know does not." }),
       el("div", { className: "acts" }, act("Send “I’m safe”", "main", () => send(reach.value.trim() ? "contact" : "safe")())),
       el("div", { className: "acts small" },
         act("Not now", "quiet", async () => { await this.step("later", card.id); return { ok: false, reason: "That’s fine. The card stays here for you." }; }),

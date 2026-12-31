@@ -139,6 +139,10 @@ export class Desk {
     $("under-write").hidden = !!sent;
     $("under-sent").hidden = !sent;
     form.classList.toggle("turned", !!reply);
+    form.classList.remove("flat");
+    // A turned face is drawn a little soft, so once it has turned it is laid flat.
+    clearTimeout(this.lay);
+    if (reply) this.lay = setTimeout(() => form.classList.add("flat"), 1200);
     $("card-state").textContent = sent ? `Given to ${sent.took.length} places, ${new Date(sent.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Not sent yet";
     this.stop?.();
     this.stop = null;

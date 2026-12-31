@@ -120,3 +120,5 @@ dialog .choices { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; align-item
 html, body { overflow-x: clip; }
 
 #agent-app .ns-msgs.scrolled { mask-image: linear-gradient(transparent, #000 2.4rem); }
+
+.reply .beware { margin: 0.45rem 0 0; font-size: 0.98rem; max-width: 46ch; }

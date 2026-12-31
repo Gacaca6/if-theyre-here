@@ -26,7 +26,9 @@ const context = await browser.newContext({ ...options, bypassCSP: true });
 const problems = [];
 const watch = (page) => {
   page.on("pageerror", (error) => problems.push(`${page.url()} ${error.message}`));
-  page.on("console", (line) => { if (line.type() === "error" && !/interactive-widget/.test(line.text())) problems.push(`${page.url()} ${line.text()}`); });
+  // Two messages are not ours: Safari does not know one viewport word, and this Firefox
+  // under Playwright complains about any page that frames another site.
+  page.on("console", (line) => { if (line.type() === "error" && !/interactive-widget/.test(line.text()) && !(engine === "firefox" && /both\.html.*line: 0/s.test(line.text()))) problems.push(`${page.url()} ${line.text()}`); });
   return page;
 };
 let n = 0;
@@ -89,7 +91,7 @@ try {
   await inside.getByText("We are all at Aunt Vera").waitFor();
   await look(inside, "open-card");
   await inside.getByLabel("Your own words").fill("I have Nana's ring. My feet are cold but I'm fine.");
-  await inside.getByLabel("How they can reach you").fill("Call the school desk, ask for mat 41");
+  await inside.getByLabel("How they can reach you").fill("I’ll ring Aunt Vera’s at six");
   await inside.getByRole("button", { name: "Send “I’m safe”" }).click();
   await inside.getByText("You answered").waitFor();
   await look(inside, "answered");
