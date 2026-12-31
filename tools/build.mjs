@@ -63,7 +63,19 @@ function site(folder, source, network, values) {
     writeFileSync(manifest, JSON.stringify(about, null, 2));
     execFileSync(process.execPath, ["vendor/scripts/build_network.mjs", path.join(to, `${network}.hocon`), "--manifest", path.join(to, "agent-manifest.json"), "--runtime", path.join(to, "runtime")], { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" }).split("\n").filter((line) => /WARNING|ERROR/.test(line)).forEach((line) => console.log(folder, line));
   }
-  writeFileSync(path.join(out, `${folder}.vercel.json`), JSON.stringify({ headers: headers(network) }, null, 2));
+  // The server side: one function, its code, and what Vercel should do with both.
+  const home = path.join(out, folder);
+  mkdirSync(path.join(home, "api"), { recursive: true });
+  cpSync(`web-functions/${folder === "finder" ? "finder" : "place"}.js`, path.join(home, "api/index.js"));
+  cpSync("src", path.join(home, "src"), { recursive: true });
+  const { version } = JSON.parse(text("node_modules/@neondatabase/serverless/package.json"));
+  writeFileSync(path.join(home, "package.json"), JSON.stringify({ private: true, type: "module", engines: { node: "22.x" }, dependencies: { "@neondatabase/serverless": version } }, null, 2));
+  writeFileSync(path.join(home, "vercel.json"), JSON.stringify({
+    framework: null, buildCommand: "", outputDirectory: "public",
+    functions: { "api/index.js": { maxDuration: folder === "finder" ? 60 : 15 } },
+    rewrites: ["api", "v1"].map((part) => ({ source: `/${part}/:path*`, destination: `/api/index?at=/${part}/:path*` })),
+    headers: headers(network),
+  }, null, 2));
 }
 
 const labels = Object.fromEntries(PLACES.map((place) => [`${place.url}/${place.network}`, place.name]));

@@ -3,6 +3,7 @@ import { ANSWER, PLACES } from "./core/ring.js";
 import { MOST_WORDS, checkDraft, countWords } from "./core/card.js";
 import { collect, makeCard, sendCard } from "./post.js";
 import { stamp } from "./stamps.js";
+import { keepAsking } from "./every.js";
 
 const $ = (id) => document.getElementById(id);
 const asked = new URLSearchParams(location.hash.slice(1));
@@ -136,7 +137,8 @@ export class Desk {
     $("under-sent").hidden = !sent;
     form.classList.toggle("turned", !!reply);
     $("card-state").textContent = sent ? `Given to ${sent.took.length} places, ${new Date(sent.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Not sent yet";
-    clearInterval(this.timer);
+    this.stop?.();
+    this.stop = null;
     if (!sent) { $("title").textContent = "Write to them once."; return; }
 
     document.querySelectorAll(".stamp").forEach((one) => one.classList.toggle("taken", sent.took.includes(one.dataset.place)));
@@ -156,7 +158,7 @@ export class Desk {
       $("back-words").textContent = reply.text || "";
       $("back-reach").textContent = reply.reach || "";
     } else {
-      this.timer = setInterval(() => { if (!document.hidden) this.look(); }, 12_000);
+      this.stop = keepAsking(() => this.look(), 8000);
     }
   }
 

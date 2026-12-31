@@ -1,3 +1,4 @@
+import { keepAsking } from "./every.js";
 const asked = new URLSearchParams(location.hash.slice(1));
 const scene = asked.get("scene") || sessionStorage.getItem("scene") || `r-${crypto.randomUUID().slice(0, 13)}`;
 sessionStorage.setItem("scene", scene);
@@ -23,4 +24,4 @@ $("check-in").addEventListener("submit", async (event) => {
   event.target.reset();
 });
 show();
-setInterval(() => { if (!document.hidden) show(); }, 8000);
+keepAsking(() => show(), 15_000);

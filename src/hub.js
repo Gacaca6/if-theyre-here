@@ -1,5 +1,5 @@
 // The finder. It carries sealed envelopes and pays for the helper. It is never given a name.
-import { PLACES } from "./ring.js";
+import { FINDER, PLACES } from "./ring.js";
 import { body, json, open, scene } from "./http.js";
 import { hash, sign } from "./sign.js";
 import { isPublicKey, seal } from "./seal.js";
@@ -47,7 +47,7 @@ function say(text, stream) {
 /** The helper's model, paid for by this site. No key comes in and none goes out. */
 async function chat(request, finder) {
   const origin = request.headers.get("Origin");
-  const ours = [new URL(request.url).origin, ...PLACES.map((place) => place.url)];
+  const ours = [new URL(request.url).origin, FINDER.url, ...PLACES.map((place) => place.url)];
   if (origin && !ours.includes(origin)) return json({ error: { message: "This model is only for the finder and its places." } }, 403, open);
   const sent = await body(request, 120_000);
   if (!Array.isArray(sent?.messages)) return json({ error: { message: "Send messages." } }, 400, open);

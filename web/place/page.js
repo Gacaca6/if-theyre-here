@@ -1,4 +1,5 @@
 // A guest's own page: open a card, read it, and decide.
+import { keepAsking } from "./every.js";
 import { FACTS } from "./facts.js";
 import { MOST_WORDS, countWords } from "./core/card.js";
 
@@ -35,7 +36,7 @@ export class Guest {
     this.offerSlips();
     const slip = asked.get("slip") || sessionStorage.getItem("slip");
     if (slip) this.arrive(slip);
-    setInterval(() => { if (this.slip && !document.hidden) this.refresh(); }, 6000);
+    keepAsking(() => this.slip && this.refresh(), 8000);
   }
 
   /** The rehearsal hands out its slips. A real place prints one for each guest. */

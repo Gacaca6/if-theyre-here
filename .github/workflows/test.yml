@@ -1,0 +1,42 @@
+name: Tests
+on: { push: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: tests-${{ github.ref }}, cancel-in-progress: true }
+jobs:
+  journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      # Throwaway signing keys: the real ones are never in this repository.
+      - run: npm ci && node tools/keys.mjs && node tools/build.mjs local
+      - run: npm test
+      - run: node tools/local.mjs & npx -y wait-on@8 -t 60000 http-get://localhost:4100/ http-get://localhost:4104/ && node test/live.mjs
+
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { device: [desktop, laptop, tablet, iphone, small, android] } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm install --no-save playwright@1 axe-core@4 && npx playwright install --with-deps chromium firefox webkit && node tools/keys.mjs && node tools/build.mjs local
+      - run: node tools/local.mjs & npx -y wait-on@8 -t 60000 http-get://localhost:4100/ http-get://localhost:4104/ && node test/walk.mjs ${{ matrix.device }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "pictures-${{ matrix.device }}", path: shots/, retention-days: 7 }
+
+  contest-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { port: [4100, 4101, 4102, 4103, 4104] } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && node tools/keys.mjs && node tools/build.mjs local
+      - run: git clone -q https://github.com/cognizant-ai-labs/agentic-web ../contest && git -C ../contest checkout -q 9211d76cf2d532b027127bc1aca3ef78b112964b
+      - run: node tools/local.mjs & npx -y wait-on@8 -t 60000 http-get://localhost:4100/ http-get://localhost:4104/ && node ../contest/conformance/check_site.mjs http://localhost:${{ matrix.port }}/ --local-site --scripted-only

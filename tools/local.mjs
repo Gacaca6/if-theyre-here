@@ -33,7 +33,7 @@ const finder = {
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".hocon": "text/plain", ".png": "image/png" };
 
 function site(folder, port, api) {
-  const { headers } = JSON.parse(readFileSync(`dist/${folder}.vercel.json`, "utf8"));
+  const { headers } = JSON.parse(readFileSync(`dist/${folder}/vercel.json`, "utf8"));
   createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${port}`);
     try {

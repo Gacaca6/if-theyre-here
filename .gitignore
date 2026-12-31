@@ -3,3 +3,8 @@ dist
 .keys.json
 .dev.vars
 .wrangler
+
+.web.json
+.env*
+.vercel
+shots
