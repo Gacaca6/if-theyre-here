@@ -22,7 +22,10 @@ jobs:
       - run: |
           export UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; r=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; k,x=sorted(r,key=lambda t:t[0])[-1]; print(x['udid']); print(k.split('.')[-1],x['name'],file=sys.stderr)")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null; sleep 5
+          export IOS=$(xcrun simctl list devices -j | python3 -c "import json,sys,os; d=json.load(sys.stdin)['devices']; print(next(k.split('iOS-')[1].replace('-','.') for k,v in d.items() for x in v if x['udid']==os.environ['UDID']))")
           npm install -g appium > /dev/null 2>&1; appium driver install xcuitest > /dev/null 2>&1
+          appium driver run xcuitest download-wda-sim -- --outdir="$PWD/wda" --platform=ios 2>&1 | tail -3
+          export WDA=$(find "$PWD/wda" -maxdepth 3 -name "*.app" | head -1); echo "iOS $IOS, helper: $WDA"
           appium -p 9515 --log-level warn > appium.log 2>&1 & sleep 8
           node test/phone.mjs iphone || { tail -30 appium.log; exit 1; }
       - if: always()

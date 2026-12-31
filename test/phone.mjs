@@ -2,6 +2,7 @@
 //   DRIVER=http://127.0.0.1:9515 node test/phone.mjs android|iphone
 // Chrome is driven by chromedriver and Safari by Appium. The script itself needs no packages.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { request } from "node:http";
 
 const phone = process.argv[2];
 const DRIVER = process.env.DRIVER || "http://127.0.0.1:9515";
@@ -10,16 +11,25 @@ const SCHOOL = "https://halden-school-gym.vercel.app";
 const ELEMENT = "element-6066-11e4-a52e-4f735466cecf";
 const wants = {
   android: { browserName: "chrome", "goog:chromeOptions": { androidPackage: "com.android.chrome", androidDeviceSerial: "emulator-5554" }, "goog:loggingPrefs": { browser: "ALL" } },
-  iphone: { browserName: "Safari", platformName: "iOS", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:wdaLaunchTimeout": 400_000, "appium:nativeWebTap": true },
+  iphone: { browserName: "Safari", platformName: "iOS", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:platformVersion": process.env.IOS, "appium:usePreinstalledWDA": true, "appium:prebuiltWDAPath": process.env.WDA, "appium:wdaLaunchTimeout": 300_000, "appium:nativeWebTap": true },
 }[phone];
 mkdirSync("shots", { recursive: true });
 
 let session = "";
-async function drive(method, path, body) {
-  const response = await fetch(`${DRIVER}/session${session}${path}`, { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(path || session ? 60_000 : 500_000) });
-  const { value } = await response.json();
-  if (!response.ok) throw new Error(`${value?.error}: ${value?.message?.split("\n")[0]}`);
-  return value;
+// Plain http, because fetch gives up after five minutes and a virtual iPhone can need longer to start.
+function drive(method, path, body) {
+  return new Promise((done, fail) => {
+    const ask = request(`${DRIVER}/session${session}${path}`, { method, headers: { "Content-Type": "application/json" }, timeout: session ? 90_000 : 600_000 }, (response) => {
+      let text = "";
+      response.setEncoding("utf8").on("data", (part) => { text += part; }).on("end", () => {
+        const { value } = JSON.parse(text);
+        if (response.statusCode === 200) done(value);
+        else fail(new Error(`${value?.error}: ${value?.message?.split("\n")[0]}`));
+      });
+    });
+    ask.on("error", fail).on("timeout", () => ask.destroy(new Error("The phone did not answer in time")));
+    ask.end(body && JSON.stringify(body));
+  });
 }
 const run = (script, ...args) => drive("POST", "/execute/sync", { script, args });
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
