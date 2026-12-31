@@ -57,7 +57,7 @@ main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap:
 .letter .words-in { font-size: clamp(1.35rem, 5.2cqi, 1.8rem); line-height: 1.35; font-weight: 500; color: var(--pen); margin: 1.1rem 0; overflow-wrap: anywhere; }
 .letter .sealed { height: 4.6rem; margin: 1.1rem 0; background: repeating-linear-gradient(transparent 0 calc(1.55rem - 1px), var(--faint) calc(1.55rem - 1px) 1.55rem); display: grid; place-items: center start; }
 .reply { margin-top: 1.3rem; }
-.reply h3 { font-size: 1.3rem; margin: 0 0 0.3rem; line-height: 1.2; }
+.reply h2 { font-size: 1.3rem; margin: 0 0 0.3rem; line-height: 1.2; }
 .reply > p { margin: 0 0 1rem; max-width: 52ch; }
 .reply label { display: block; font-weight: 700; margin: 0.9rem 0 0.3rem; }
 .reply input[type="text"], .reply textarea { width: 100%; font: 400 1.1rem/1.4 var(--face), "Noto Sans Arabic", system-ui, sans-serif; color: var(--ink); background: var(--field); border: 2px solid var(--ink); border-radius: 3px; padding: 0.6rem 0.8rem; }
@@ -79,7 +79,7 @@ main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap:
 /* The helper */
 .talk h2 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.8rem; }
 #agent-app { --ns-font: var(--face), "Noto Sans Arabic", system-ui, sans-serif; --ns-fg: var(--ink); --ns-primary: var(--ink); --ns-muted: var(--ink); --ns-border: var(--rule); --ns-bg: transparent; --ns-panelbg: transparent; color: var(--ink); }
-#agent-app .ns-chat { min-height: 0; height: auto; border: 0; background: none; padding: 0; display: flex; flex-direction: column; box-shadow: none; }
+#agent-app .ns-chat { min-height: 0; height: auto; border: 0; background: none; padding: 0; display: flex; flex-direction: column; border-radius: 0; box-shadow: none; overflow: visible; }
 #agent-app .ns-msgs { background: none; border: 0; padding: 0; max-height: 24rem; min-height: 0; overflow: auto; gap: 0.8rem; display: flex; flex-direction: column; }
 #agent-app .ns-msg { background: none; border: 0; border-radius: 0; padding: 0; max-width: 46ch; font-size: 1.06rem; line-height: 1.5; color: var(--ink); align-self: flex-start; box-shadow: none; unicode-bidi: plaintext; text-align: start; }
 #agent-app .ns-msg.user { font-weight: 700; padding-inline-start: 1rem; }

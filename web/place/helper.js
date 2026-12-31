@@ -18,10 +18,15 @@ function offer(lines) {
 }
 function meet(me) {
   document.getElementById("talk-title").textContent = me ? "Need help with a card?" : "Ask us something";
-  offer(me ? [["Read it to me in my language", "Please tell me what my card says, in my language."], ["Help me write back", "Help me write a short answer."]]
+  suggest();
+}
+/** Offer only what can be done now: nothing to read aloud until a card is open. */
+function suggest() {
+  offer(guest.me ? (guest.current() ? [["Read it to me in my language", "Please tell me what my card says, in my language."], ["Help me write back", "Help me write a short answer."]] : [])
     : [["What helps you find someone?", "What helps you pass a card to the right person?"], ["Is someone here?", "Is Elena Marković with you?"]]);
 }
 meet(guest.me);
+document.addEventListener("cards", suggest);
 document.addEventListener("guest", (event) => {
   // What one guest said to the helper is not for the next person who uses this screen.
   engine.resetHistory();

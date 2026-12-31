@@ -4,6 +4,7 @@ import { MOST_WORDS, checkDraft, countWords } from "./core/card.js";
 import { collect, makeCard, sendCard } from "./post.js";
 import { stamp } from "./stamps.js";
 import { keepAsking } from "./every.js";
+import { startHelper } from "./start-helper.js";
 
 const $ = (id) => document.getElementById(id);
 const asked = new URLSearchParams(location.hash.slice(1));
@@ -219,4 +220,4 @@ export class Desk {
 }
 
 export const desk = typeof document === "undefined" ? null : new Desk();
-if (desk) import("./helper.js").catch((error) => console.error("The helper could not start", error));
+if (desk) startHelper((again) => import(`./helper.js${again}`));

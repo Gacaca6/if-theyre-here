@@ -1,5 +1,6 @@
 // A guest's own page: open a card, read it, and decide.
 import { keepAsking } from "./every.js";
+import { startHelper } from "./start-helper.js";
 import { FACTS } from "./facts.js";
 import { MOST_WORDS, countWords } from "./core/card.js";
 
@@ -87,6 +88,7 @@ export class Guest {
     if (now === this.shown && !always) return;
     this.shown = now;
     this.cards = cards;
+    document.dispatchEvent(new CustomEvent("cards"));
     $("arrive").hidden = true;
     $("cards").hidden = false;
     $("whose").textContent = `${this.me.name}, ${this.me.spot}`;
@@ -119,7 +121,7 @@ export class Guest {
     const box = (...children) => el("div", { className: "reply" }, children, hint);
 
     if (card.state === "new") return box(
-      el("h3", { textContent: "Is this you?" }),
+      el("h2", { textContent: "Is this you?" }),
       el("p", { textContent: "Your name is close to the one on this card. They are not told that you are here, or that you are reading this." }),
       el("div", { className: "acts" },
         act("Yes, that’s me", "main", () => this.step("open", card.id)),
@@ -138,7 +140,7 @@ export class Guest {
       return this.reply(card.id, kind, words.value, reach.value);
     };
     return box(
-      el("h3", { textContent: "Do you want to answer?" }),
+      el("h2", { textContent: "Do you want to answer?" }),
       el("p", { textContent: "You don’t have to. If you do, they learn that you are alive and in one of four places, but not which one. If you don’t, they see nothing at all." }),
       el("label", { htmlFor: words.id, textContent: "Your own words, if you like" }), words,
       el("label", { htmlFor: reach.id, textContent: "How they can reach you, only if you want that" }), reach,
@@ -161,4 +163,4 @@ export class Guest {
 
 export const guest = new Guest();
 if (!$("agent-app")) throw new Error("No helper on this page.");
-import("./helper.js").catch((error) => console.error("The helper could not start", error));
+startHelper((again) => import(`./helper.js${again}`));

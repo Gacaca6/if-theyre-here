@@ -41,3 +41,16 @@
   .stories button { font-size: 1.12rem; }
   .story-text { font-size: 0.98rem; }
 }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* On a phone both answers must be on screen together, or there is nothing to compare. */
+@media (max-width: 640px) {
+  .compare { min-width: 0; display: block; }
+  .compare :is(thead, tbody) { display: block; }
+  .compare tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--faint); }
+  .compare :is(th, td) { border: 0; padding: 0.6rem 0.8rem; font-size: 0.95rem; }
+  .compare thead th { font-size: 1.05rem; }
+  .compare thead th:first-child { display: none; }
+  .compare tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0; }
+  .compare thead tr { position: sticky; top: 0; background: var(--paper); }
+}
