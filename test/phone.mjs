@@ -1,6 +1,6 @@
 // A person's visit on a virtual phone, against the published sites, with real taps and typing:
 //   DRIVER=http://127.0.0.1:9515 node test/phone.mjs android|iphone
-// Chrome is driven by chromedriver and Safari by safaridriver. No other packages needed.
+// Chrome is driven by chromedriver and Safari by Appium. The script itself needs no packages.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const phone = process.argv[2];
@@ -10,13 +10,13 @@ const SCHOOL = "https://halden-school-gym.vercel.app";
 const ELEMENT = "element-6066-11e4-a52e-4f735466cecf";
 const wants = {
   android: { browserName: "chrome", "goog:chromeOptions": { androidPackage: "com.android.chrome", androidDeviceSerial: "emulator-5554" }, "goog:loggingPrefs": { browser: "ALL" } },
-  iphone: { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": process.env.UDID },
+  iphone: { browserName: "Safari", platformName: "iOS", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:wdaLaunchTimeout": 400_000, "appium:nativeWebTap": true },
 }[phone];
 mkdirSync("shots", { recursive: true });
 
 let session = "";
 async function drive(method, path, body) {
-  const response = await fetch(`${DRIVER}/session${session}${path}`, { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(120_000) });
+  const response = await fetch(`${DRIVER}/session${session}${path}`, { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(path || session ? 60_000 : 500_000) });
   const { value } = await response.json();
   if (!response.ok) throw new Error(`${value?.error}: ${value?.message?.split("\n")[0]}`);
   return value;
@@ -52,7 +52,7 @@ async function look(what) {
 try {
   let made;
   for (let i = 0; !made; i += 1) {
-    made = await drive("POST", "", { capabilities: { alwaysMatch: wants } }).catch(async (error) => { console.log("not ready:", error.message); if (i === 4) throw error; await pause(10_000); return null; });
+    made = await drive("POST", "", { capabilities: { alwaysMatch: wants } }).catch(async (error) => { console.log("not ready:", error.message); if (i === 2) throw error; await pause(10_000); return null; });
   }
   session = `/${made.sessionId}`;
   console.log(made.capabilities.browserName, made.capabilities.browserVersion);
