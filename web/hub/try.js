@@ -19,11 +19,19 @@ $("ask").addEventListener("submit", async (event) => {
       if (!card) throw new Error(reason);
       return (await sendCard(card, where)).results;
     };
-    // The first card of a visit is always slower, so one is sent for nothing. Then the two
-    // go one after the other, in an order drawn by lot, and their times can be compared.
-    await write("Nobody Atall", `${scene}-w`);
-    const asked = [];
-    for (const i of Math.random() < 0.5 ? [0, 1] : [1, 0]) asked[i] = await write(names[i]);
+    // Both cards leave at the same moment, so they meet the same connection. The first pair of a
+    // visit is always slower, so it is sent for nothing. Then three pairs, and the middle time counts.
+    const pair = async (n) => {
+      const two = [], where = n ? `${scene}-${n}` : scene;
+      const order = Math.random() < 0.5 ? [0, 1] : [1, 0];
+      await Promise.all(order.map(async (i) => { two[i] = await write(names[i], where); }));
+      return two;
+    };
+    await pair("w");
+    const pairs = [await pair(0), await pair(1), await pair(2)];
+    const rounds = [0, 1].map((i) => pairs.map((two) => two[i]));
+    const middle = (list) => list.toSorted((x, y) => x - y)[1];
+    const asked = rounds.map((three) => three[0].map((one, at) => ({ ...one, took: three.every((r) => r[at].took), ms: middle(three.map((r) => r[at].ms)), same: three.every((r) => r[at].text?.length === one.text?.length) })));
     [$("ha").textContent, $("hb").textContent] = names;
     $("rows").replaceChildren(...PLACES.map((place, i) => {
       const head = el("th", place.name);
@@ -35,8 +43,8 @@ $("ask").addEventListener("submit", async (event) => {
       }));
     }));
     const all = asked.flat();
-    const same = all.every((one) => one.took) && new Set(all.map((one) => one.data.answer)).size === 1 && new Set(all.map((one) => one.text.length)).size === 1;
-    $("same").textContent = same ? "Eight answers. The same words, the same size." : "Not every place could be reached. Please try again.";
+    const same = all.every((one) => one.took && one.same) && new Set(all.map((one) => one.data.answer)).size === 1 && new Set(all.map((one) => one.text.length)).size === 1;
+    $("same").textContent = same ? "Eight answers. The same words, the same size." : "One of the places is busy. Wait a minute, then try again.";
     $("told").textContent = "";
     $("result").hidden = false;
     // Only this page of the rehearsal knows, because the invented guests are in the public code.
@@ -44,6 +52,6 @@ $("ask").addEventListener("submit", async (event) => {
       const here = names.filter((name) => ["Jelena Marković", "Elena Marković", "Yousef Haddad", "يوسف حداد", "Olufemi Adeyemi", "Aminata Diallo", "Tomás Reyes", "Nguyễn Thị Hoa", "Kartik Sharma", "Maria Santos"].some((guest) => mayBe({ name: guest }, { name })));
       $("told").textContent = here.length ? `${here.join(" and ")} ${here.length > 1 ? "are" : "is"} there. No place told you. We only know because we invented the guests.` : "Neither of them is there. No place told you. We only know because we invented the guests.";
     };
-  } catch (error) { $("same").textContent = error instanceof TypeError ? "The places could not be reached. Please try again." : error.message; $("result").hidden = false; }
+  } catch (error) { $("same").textContent = error instanceof TypeError ? "The places could not be reached. Wait a minute, then try again." : error.message; $("result").hidden = false; }
   finally { button.disabled = false; button.textContent = "Write to both again"; }
 });

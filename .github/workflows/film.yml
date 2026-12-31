@@ -60,4 +60,4 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: film }
-      - run: pip install -q faster-whisper && python -c "from faster_whisper import WhisperModel as W; [print(round(s.start,1), s.text) for s in W('small.en',compute_type='int8').transcribe('upload.mp4')[0]]"
+      - run: pip install -q faster-whisper requests && python -c "from faster_whisper import WhisperModel as W; [print(round(s.start,1), s.text) for s in W('small.en',compute_type='int8').transcribe('upload.mp4')[0]]"
