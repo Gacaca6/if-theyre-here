@@ -5,11 +5,11 @@
 
 :root {
   --card-font: Familjen, "Segoe UI", "Noto Sans", "Noto Sans Arabic", system-ui, sans-serif;
-  --paper: oklch(0.985 0.008 240);
+  --paper: #f5fbff;
   --print: oklch(0.31 0.075 262);
   --faint: oklch(0.31 0.075 262 / 0.3);
   --pen: oklch(0.44 0.235 266);
-  --answer: oklch(0.89 0.185 97);
+  --answer: #fed900;
   --out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
