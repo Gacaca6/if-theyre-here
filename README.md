@@ -10,6 +10,8 @@ If she is there, she sees that a card has come. She decides whether it is for he
 
 It is five separate websites, each with its own AI helper: the finder, and four invented places (a school gym, a hospital, a ferry terminal and a refuge). The flood and all the people are made up.
 
+**[Watch the film](https://youtu.be/7KqY9_wD7uw)** (98 seconds, real sites, waiting cut short)
+
 ## Try it
 
 ```sh
