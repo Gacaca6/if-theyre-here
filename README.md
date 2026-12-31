@@ -61,6 +61,6 @@ A visitor may use their own AI key. It stays in their browser and never reaches 
 
 ## Thanks
 
-The short card comes from the [family messages](https://www.redcross.ca/history/artifacts/red-cross-message-form) of the Second World War. The answer comes from [refuge guidance](https://www.nmcadv.org/s/NMCADV_Advocate-Quick-Gde_Final.pdf) to neither confirm nor deny. This project is not connected to any relief organisation. After a real disaster, use the [Family Links Network](https://familylinks.icrc.org/).
+The short card comes from the [family messages](https://www.redcross.ca/history/artifacts/red-cross-message-form) of the Second World War. The answer comes from [refuge guidance](https://wscadv.org/resources/confidentiality-faq/) to neither confirm nor deny. This project is not connected to any relief organisation. After a real disaster, use the [Family Links Network](https://familylinks.icrc.org/).
 
 Apache 2.0. Fonts are under the SIL Open Font License.
