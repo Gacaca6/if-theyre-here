@@ -92,9 +92,10 @@ dialog .choices { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; align-item
   .lead { margin: 0.8rem 0 1.1rem; }
   /* Once there is something on the card, the card comes first and the helper sits under it. */
   #write:not([data-step="write"]) .desk { order: -1; }
-  #write[data-step="filled"] :is(h1, .lead) { display: none; }
+  #write[data-step="filled"] .lead { display: none; }
+  #write[data-step="filled"] h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .top { flex-direction: column; gap: 0.35rem; }
-  .top nav { gap: 1.1rem; font-size: 0.95rem; white-space: nowrap; }
+  .top nav { gap: 0.1rem 1.1rem; font-size: 0.95rem; white-space: nowrap; flex-wrap: wrap; }
   .main { width: 100%; }
 }
 @media (max-width: 420px) {
@@ -105,3 +106,10 @@ dialog .choices { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; align-item
 
 .framed :is(.rehearsal, .top, .foot) { display: none; }
 .framed #write { padding-top: 1.2rem; }
+
+#agent-app .ns-msgs.scrolled { mask-image: linear-gradient(transparent, #000 2.4rem); }
+@media (max-width: 400px) {
+  #agent-app .ns-input { flex-basis: 8rem; }
+  #agent-app .ns-send { padding: 0 1rem; }
+  .top nav { gap: 0.1rem 0.9rem; }
+}

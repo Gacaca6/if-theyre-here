@@ -4,8 +4,8 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 
 const WEB = {
-  finder: "https://if-theyre-here.vercel.app", school: "https://halden-school.vercel.app", hospital: "https://riverside-hospital-demo.vercel.app",
-  ferry: "https://ferry-terminal-two.vercel.app", house: "https://the-quiet-house.vercel.app",
+  finder: "https://if-theyre-here.vercel.app", school: "https://halden-school-gym.vercel.app", hospital: "https://riverside-hospital-demo.vercel.app",
+  ferry: "https://ferry-terminal-two.vercel.app", house: "https://the-quiet-house-refuge.vercel.app",
 };
 const LOCAL = Object.fromEntries(Object.keys(WEB).map((id, i) => [id, `http://localhost:${4100 + i}`]));
 const address = process.argv[2] === "web" ? WEB : LOCAL;

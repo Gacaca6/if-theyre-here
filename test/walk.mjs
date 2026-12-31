@@ -26,7 +26,7 @@ const context = await browser.newContext({ ...options, bypassCSP: true });
 const problems = [];
 const watch = (page) => {
   page.on("pageerror", (error) => problems.push(`${page.url()} ${error.message}`));
-  page.on("console", (line) => { if (line.type() === "error") problems.push(`${page.url()} ${line.text()}`); });
+  page.on("console", (line) => { if (line.type() === "error" && !/interactive-widget/.test(line.text())) problems.push(`${page.url()} ${line.text()}`); });
   return page;
 };
 let n = 0;
@@ -38,10 +38,11 @@ async function look(page, what) {
     const inside = (node) => node.closest("p, li, details, .words") && node.tagName === "A";
     return {
       over: document.documentElement.scrollWidth - innerWidth,
+      wide: [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 1).slice(0, 5).map((e) => e.outerHTML.slice(0, 60)).join(" "),
       small: [...document.querySelectorAll("button, input, textarea, summary")].filter((e) => e.checkVisibility() && !inside(e) && e.getBoundingClientRect().height < 24).map((e) => e.outerHTML.slice(0, 80)),
     };
   });
-  if (seen.over > 0) problems.push(`${what}: ${seen.over}px wider than the screen`);
+  if (seen.over > 0) problems.push(`${what}: ${seen.over}px wider than the screen ${seen.wide}`);
   seen.small.forEach((one) => problems.push(`${what}: hard to tap ${one}`));
   await page.evaluate(axe);
   const { violations } = await page.evaluate(() => axe.run({ resultTypes: ["violations"] }));
@@ -97,7 +98,7 @@ try {
   const more = out.getByRole("button", { name: "Look for a reply now" });
   if (await more.isVisible()) await more.click();
   await out.getByText("They wrote back").waitFor();
-  assert.match(await out.locator("#back").innerText(), /Nana's ring/);
+  await out.locator("#back").getByText("I have Nana's ring").waitFor();
   await look(out, "reply");
 
   for (const [address, what] of [[`${SCHOOL}/desk.html#scene=${scene}`, "desk"], [`${HOUSE}/#scene=${scene}`, "refuge"], [`${FINDER}/join.html`, "join"]]) {

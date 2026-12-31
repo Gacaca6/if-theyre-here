@@ -11,15 +11,19 @@ export function tidy({ greeting, placeholder }) {
   const input = document.getElementById("ns-input");
   Object.assign(input, { dir: "auto", autocomplete: "off" });
   // The runtime changes the hint while it works and after each answer, so ours is put back.
-  const hint = () => { if (input.placeholder !== placeholder) input.placeholder = placeholder; };
+  const hint = () => { const now = typeof placeholder === "function" ? placeholder() : placeholder; if (input.placeholder !== now) input.placeholder = now; };
   new MutationObserver(hint).observe(input, { attributeFilter: ["placeholder"] });
   hint();
+  document.addEventListener("step", hint);
+  // Lines fade out at the top of the log only when some have scrolled away.
+  const lines = document.getElementById("ns-msgs");
+  lines.addEventListener("scroll", () => lines.classList.toggle("scrolled", lines.scrollTop > 4), { passive: true });
   input.setAttribute("aria-label", "Message to the helper");
   input.dataset.agentCheck = "input";
   document.getElementById("ns-send").dataset.agentCheck = "send";
   document.getElementById("ns-key").dataset.agentCheck = "key";
   document.getElementById("ns-apply").dataset.agentCheck = "key-save";
-  document.getElementById("ns-msgs").setAttribute("role", "log");
+  Object.assign(document.getElementById("ns-msgs"), { role: "log", tabIndex: 0, ariaLabel: "What you and the helper said" });
 }
 
 const log = () => document.getElementById("ns-msgs");

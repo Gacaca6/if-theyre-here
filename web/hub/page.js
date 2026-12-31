@@ -55,6 +55,7 @@ export class Desk {
     if (this.state.sent) return { ok: false, reason: "This card has been sent. Start another card first." };
     if ($("write").dataset.step === "write") {
       $("write").dataset.step = "filled";
+      document.dispatchEvent(new CustomEvent("step"));
       if (matchMedia("(max-width: 860px)").matches) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
     }
     for (const name of FIELDS) {
@@ -133,6 +134,7 @@ export class Desk {
   show() {
     const { sent, reply } = this.state;
     $("write").dataset.step = reply ? "answered" : sent ? "sent" : "write";
+    document.dispatchEvent(new CustomEvent("step"));
     for (const name of FIELDS) form.elements[name].readOnly = !!sent;
     $("under-write").hidden = !!sent;
     $("under-sent").hidden = !sent;

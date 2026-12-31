@@ -74,3 +74,8 @@
 @media (prefers-reduced-motion: reduce) {
   .card-turn, .stamp .mark, .stamp.taken .mark, .words li { transition-duration: 1ms; }
 }
+
+/* Once a card is sent, an example in an empty field would look like something written. */
+.card :read-only::placeholder { color: transparent; }
+.keep { min-width: 0; max-width: 100%; }
+.keep.grow input { flex: 1 1 5rem; width: 100%; min-width: 0; }

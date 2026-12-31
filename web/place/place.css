@@ -16,7 +16,7 @@
 html { background: var(--ground); color: var(--ink); font: 400 1.08rem/1.5 var(--face), "Noto Sans Arabic", "Noto Sans Devanagari", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100dvh; position: relative; overflow-x: clip; isolation: isolate; }
 @media (min-width: 1080px) {
-  [data-theme="school"] body::before { content: ""; position: absolute; width: 25rem; aspect-ratio: 1; right: -12.5rem; top: 2.4rem; z-index: -1; border: 0.35rem solid oklch(0.97 0.015 82 / 0.75); border-radius: 50%; pointer-events: none; }
+  [data-theme="school"] body::before { content: ""; position: absolute; width: 25rem; aspect-ratio: 1; right: -12.5rem; bottom: 4rem; z-index: -1; border: 0.35rem solid oklch(0.97 0.015 82 / 0.75); border-radius: 50%; pointer-events: none; }
 }
 [data-theme="hospital"] .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.7rem; height: 0.55rem; background: oklch(0.66 0.11 172); }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
@@ -115,3 +115,8 @@ dialog .choices { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; align-item
 .framed :is(.rehearsal, .foot, .try) { display: none; }
 .framed .top { padding-top: 1rem; }
 .framed h1 { font-size: 1.9rem; }
+
+/* The painted lines run off the floor, but never make the page wider. */
+html, body { overflow-x: clip; }
+
+#agent-app .ns-msgs.scrolled { mask-image: linear-gradient(transparent, #000 2.4rem); }

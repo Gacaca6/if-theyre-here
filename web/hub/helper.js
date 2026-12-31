@@ -10,7 +10,7 @@ const base = new URL("./", import.meta.url).href;
 const { engine } = await boot("#agent-app", { originUrl: base, sandboxWorkerUrl: `${base}runtime/sandbox-worker.js` });
 tidy({
   greeting: "Tell me who you’re looking for, in your own words and any language. I’ll write it on the card.",
-  placeholder: "I’m looking for…",
+  placeholder: () => ({ write: "I’m looking for…", filled: "Tell me what to change…" })[document.getElementById("write").dataset.step] || "Ask me something…",
 });
 
 const input = document.getElementById("ns-input");
