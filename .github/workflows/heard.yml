@@ -1,0 +1,16 @@
+name: Film, listen
+on: { workflow_dispatch: { inputs: { film: { description: "Run that drew the film", required: true } } } }
+permissions: { contents: read, actions: read }
+# Turns the voice in the film back into text, to compare it with the script.
+jobs:
+  heard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          gh run download ${{ inputs.film }} -R ${{ github.repository }} -n film -D .
+          sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; pip install -q faster-whisper requests
+          ffmpeg -v error -i upload.mp4 -ac 1 -ar 16000 -f f32le voice.raw
+          ffmpeg -hide_banner -i upload.mp4 -af ebur128 -f null - 2>&1 | grep -E "I: .*LUFS" | tail -1
+          python -c "import numpy as np; from faster_whisper import WhisperModel as W; [print('HEARD', round(s.start,1), s.text) for s in W('small.en', compute_type='int8').transcribe(np.fromfile('voice.raw', np.float32))[0]]"

@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="/shared/card.css">
+<style>body{margin:0;width:1500px;height:1000px;overflow:hidden;background:oklch(0.868 0.044 246);color:var(--print);font-family:var(--card-font);position:relative}
+h1{position:absolute;left:78px;top:70px;margin:0;font-size:222px;line-height:.86;letter-spacing:-.055em;font-weight:700}
+p{position:absolute;left:92px;top:500px;margin:0;font-size:47px;line-height:1.16;letter-spacing:-.025em;font-weight:500;width:620px}
+ol{position:absolute;left:90px;bottom:76px;display:flex;gap:44px;list-style:none;margin:0;padding:0}.stamp{width:118px}.stamp .mark{transition:none!important}
+.y{position:absolute;right:-60px;top:432px;width:760px;height:500px;background:var(--answer);border-radius:5px;transform:rotate(-4deg);box-shadow:0 50px 80px -44px oklch(0.31 0.075 262/.7)}.y::after{content:"";position:absolute;inset:17px;border:1.5px solid oklch(0.31 0.075 262/.4)}
+.y b{position:absolute;left:58px;top:128px;font-size:130px;letter-spacing:-.05em;line-height:1}.y i{position:absolute;left:62px;top:282px;font-style:normal;font-size:40px;font-weight:600;letter-spacing:-.02em;width:560px;line-height:1.2}.y s{position:absolute;left:60px;top:58px;text-decoration:none;font-size:30px;font-weight:600}</style>
+<h1>If They’re<br>Here</h1><p>Write one card to someone missing. Every shelter gives the same answer. Only they decide to reply.</p>
+<div class="y"><s>To Danilo</s><b>I’m safe.</b><i>I have Nana’s ring. My feet are cold but I’m fine.</i></div><ol></ol>
+<script type="module">import{stamp}from"/shared/stamps.js";for(const id of["school","hospital","ferry","house"]){const s=stamp({id,name:id});s.classList.add("taken");document.querySelector("ol").append(s)}</script>

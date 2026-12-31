@@ -56,11 +56,3 @@ jobs:
         with: { name: film, path: final, retention-days: 14, compression-level: 0 }
       - uses: actions/upload-artifact@v4
         with: { name: check, path: check, retention-days: 14 }
-  heard:
-    needs: join
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { name: film }
-      - run: pip install -q faster-whisper requests "av<15" && python -c "from faster_whisper import WhisperModel as W; [print(round(s.start,1), s.text) for s in W('small.en',compute_type='int8').transcribe('upload.mp4')[0]]"
