@@ -41,7 +41,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foot { padding: 1.4rem clamp(1rem, 4vw, 3.5rem) 1.8rem; font-size: 0.92rem; border-top: 1px solid var(--faint); }
 .foot p { margin: 0; max-width: 90ch; }
 
-/* The helper: the site's own look over the runtime's chat. */
+/* The helper: the site's own look over the runtime's chat. Its space is kept while it loads, so nothing jumps. */
+#agent-app [data-ns-slot="chat"]:empty { min-height: 7.6rem; }
+@media (max-width: 30rem) { #agent-app [data-ns-slot="chat"]:empty { min-height: 9.2rem; } }
 #agent-app { --ns-font: var(--card-font); --ns-fg: var(--print); --ns-primary: oklch(0.31 0.075 262); --ns-muted: var(--print); --ns-border: var(--faint); --ns-bg: transparent; --ns-panelbg: transparent; display: block; }
 #agent-app .ns-chat { min-height: 0; height: auto; border: 0; background: none; padding: 0; display: flex; flex-direction: column; border-radius: 0; box-shadow: none; overflow: visible; }
 #agent-app .ns-msgs { background: none; border: 0; padding: 0; max-height: min(44vh, 25rem); min-height: 0; overflow: auto; gap: 0.9rem; display: flex; flex-direction: column; scrollbar-width: thin; }
