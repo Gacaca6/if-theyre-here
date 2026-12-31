@@ -147,7 +147,7 @@ for (const shot of shots) {
 const end = at, line = document.querySelector("#cap p"), note = document.querySelector("#cap small");
 await document.fonts.load("700 40px Familjen"); await document.fonts.load("500 40px Familjen", "ćéđ"); await document.fonts.ready;
 await Promise.all([...document.images].filter((i) => i.src).map((i) => i.decode().catch(() => {})));
-const clicks = shots.flatMap((s) => [s.s, s.p].filter(Boolean).flatMap((one) => one.hits.filter(([a]) => a >= 0.05 && a <= s.long).map(([a]) => s.at + a)));
+const clicks = shots.flatMap((s) => [s.s, s.p].filter((one) => one instanceof Screen).flatMap((one) => one.hits.filter(([a]) => a >= 0.05 && a <= s.long).map(([a]) => s.at + a)));
 window.cues = { end, clicks, cues, caps, shots: shots.map((s) => [s.line, s.at]) };
 window.seek = async (t) => {
   t = clamp(t, 0, end - 1 / 60);
