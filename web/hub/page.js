@@ -51,6 +51,10 @@ export class Desk {
   /** Write on the card for the visitor, a few letters at a time so they can see it happen. */
   async fill(given) {
     if (this.state.sent) return { ok: false, reason: "This card has been sent. Start another card first." };
+    if ($("write").dataset.step === "write") {
+      $("write").dataset.step = "filled";
+      if (matchMedia("(max-width: 860px)").matches) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    }
     for (const name of FIELDS) {
       if (given[name] === undefined || given[name] === null) continue;
       const text = Array.isArray(given[name]) ? given[name].join(", ") : String(given[name]);

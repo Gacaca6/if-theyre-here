@@ -6,8 +6,8 @@ const perforated = (() => {
 })();
 
 const ART = {
-  // A gym floor with its centre circle, a bed by a window, a boat on the water, a closed door.
-  school: ["oklch(0.8 0.1 72)", '<path d="M25 9v41M9 29.5h32" stroke="#fff" stroke-width="1.8"/><circle cx="25" cy="29.5" r="9" fill="none" stroke="#fff" stroke-width="1.8"/>'],
+  // A schoolhouse, a bed by a window, a boat on the water, a closed door.
+  school: ["oklch(0.72 0.12 62)", '<path d="M10 45V30l15-9 15 9v15zM25 21v-9h9v5h-9" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/><path d="M22 45v-8h6v8M15.500 37v-3M34.500 37v-3" fill="none" stroke="#fff" stroke-width="2.200"/>'],
   hospital: ["oklch(0.74 0.09 172)", '<path d="M11 21v24M11 38h28v7M39 38v-3a5 5 0 0 0-5-5H18v8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="15.500" cy="31.500" r="2.600" fill="#fff"/>'],
   ferry: ["oklch(0.42 0.08 235)", '<path d="M10 34h30l-5 8H15zM17 34v-7h13v7M22 27v-8h4v8" fill="#fff"/><path d="M8 47q4-3 8.500 0t8.500 0 8.500 0 8.500 0" fill="none" stroke="#fff" stroke-width="1.800"/>'],
   house: ["oklch(0.52 0.075 325)", '<path d="M16 48V17h18v31z" fill="none" stroke="#fff" stroke-width="2.200"/><circle cx="30" cy="33" r="1.700" fill="#fff"/>'],

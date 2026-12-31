@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try to find out: If They're Here</title>
+<meta name="description" content="Two names. One of them is in a shelter tonight. The places answer both the same.">
+<meta name="theme-color" content="#c3d8ec">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="card.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<script type="module" src="try.js"></script>
+</head>
+<body>
+<p class="rehearsal"><span><b>Rehearsal.</b> The flood, the four places and the people in them are invented.</span></p>
+<header class="top">
+  <a class="name" href="./">If They’re Here</a>
+  <nav><a href="both.html">See both sides</a><a href="try.html" aria-current=page>Try to find out</a><a href="join.html">For shelters</a></nav>
+</header>
+<main class="page">
+  <h1>Try to find out.</h1>
+  <p class="lead">One of these two people is in one of the four places tonight. The other is not. Write to both, and look for any difference in what comes back.</p>
+  <form id="ask" class="ask">
+    <label>First person <input name="a" value="Elena Marković" maxlength="80" required></label>
+    <label>Second person <input name="b" value="Peter Novak" maxlength="80" required></label>
+    <button class="main">Write to both, for real</button>
+  </form>
+  <div id="result" hidden>
+    <div class="scroll"><table class="compare">
+      <thead><tr><th>Place</th><th id="ha" dir="auto"></th><th id="hb" dir="auto"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p id="same" class="big-line" role="status"></p>
+    <p>The times move a little with your connection, for both. They cannot tell you anything, because a place never opens its guest list while it takes a card. It signs in to its database as a user who is not allowed to read that list.</p>
+    <p><button type="button" class="quiet" id="tell">Tell me who is there</button> <span id="told" role="status"></span></p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+.top nav a[aria-current] { text-decoration-thickness: 3px; }
+.page { padding: clamp(1.6rem, 6vh, 4rem) clamp(1rem, 4vw, 3.5rem) 3.5rem; max-width: 78rem; width: 100%; }
+.page h1 { max-width: 13ch; }
+.page h2 { font-size: 1.6rem; line-height: 1.12; letter-spacing: -0.03em; margin: 2.6rem 0 0.6rem; }
+.page :is(p, li) { max-width: 62ch; text-wrap: pretty; }
+.page :is(ol, ul) { padding-inline-start: 1.3rem; margin: 0.6rem 0; }
+.page li { margin: 0.45rem 0; padding-inline-start: 0.3rem; }
+.page li::marker { font-weight: 700; }
+.ask { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: end; }
+.ask label { font-size: 0.95rem; flex: 1 1 15rem; max-width: 22rem; }
+.ask input { display: block; width: 100%; height: 3.4rem; margin-top: 0.3rem; padding: 0 0.9rem; font: 600 1.25rem var(--card-font); color: var(--pen); background: var(--paper); border: 1.5px solid var(--print); border-radius: 3px; }
+.ask .main { height: 3.4rem; padding-block: 0; }
+#result { margin-top: 2rem; }
+.scroll { overflow-x: auto; }
+.compare { border-collapse: collapse; width: 100%; min-width: 40rem; background: var(--paper); }
+.compare :is(th, td) { text-align: start; padding: 0.8rem 1rem; border-bottom: 1px solid var(--faint); vertical-align: top; font-size: 1rem; }
+.compare thead th { font-size: 1.15rem; color: var(--pen); }
+.compare thead th:first-child, .compare tbody th { color: var(--print); font-size: 1rem; font-weight: 600; width: 22%; }
+.compare small { display: block; font-size: 0.9rem; margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
+.big-line { font-size: clamp(1.5rem, 2.8vw, 2.3rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; margin: 1.6rem 0 0.8rem; max-width: 26ch !important; }
+
+.both { height: 100dvh; min-height: 40rem; }
+.sides { display: flex; flex-direction: column; min-height: 0; padding: 1rem clamp(1rem, 4vw, 3.5rem) 1.2rem; }
+.stories { display: flex; flex-wrap: wrap; gap: 0.2rem 1.8rem; }
+.stories button { background: none; border: 0; padding: 0.2rem 0; font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 700; letter-spacing: -0.035em; opacity: 0.62; }
+.stories button:hover { opacity: 1; }
+.stories button[aria-selected="true"] { opacity: 1; box-shadow: 0 3px 0 var(--print); }
+.story-text { margin: 0.6rem 0 0.9rem; max-width: 80ch; }
+.frames { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); }
+.frames figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+.frames figcaption { font-weight: 600; padding-bottom: 0.35rem; }
+.frames iframe { flex: 1; width: 100%; border: 1.5px solid var(--print); border-radius: 3px; background: var(--paper); }
+.which { display: none; }
+@media (max-width: 860px) {
+  .which { display: flex; margin-bottom: 0.6rem; }
+  .which button { flex: 1; background: none; border: 1.5px solid var(--print); padding: 0.55rem; font-weight: 600; font-size: 0.98rem; }
+  .which button[aria-pressed="true"] { background: var(--print); color: var(--paper); }
+  .frames { grid-template-columns: 1fr; }
+  .frames[data-side="out"] .in, .frames[data-side="in"] .out, .frames figcaption { display: none; }
+  .stories { gap: 0 1.1rem; }
+  .stories button { font-size: 1.12rem; }
+  .story-text { font-size: 0.98rem; }
+}

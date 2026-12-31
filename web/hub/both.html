@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See both sides: If They're Here</title>
+<meta name="description" content="The person outside and the person inside, side by side.">
+<meta name="theme-color" content="#c3d8ec">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="card.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<script type="module" src="both.js"></script>
+</head>
+<body class="both">
+<p class="rehearsal"><span><b>Rehearsal.</b> The flood, the four places and the people in them are invented.</span></p>
+<header class="top">
+  <a class="name" href="./">If They’re Here</a>
+  <nav><a href="both.html" aria-current=page>See both sides</a><a href="try.html">Try to find out</a><a href="join.html">For shelters</a></nav>
+</header>
+<main class="sides">
+  <div class="stories" role="tablist" aria-label="Three stories" id="stories">
+    <button role="tab" data-story="there">She is there</button><button role="tab" data-story="not">He is not there</button><button role="tab" data-story="hiding">She is hiding from him</button>
+  </div>
+  <p class="story-text" id="story-text" role="status"></p>
+  <div class="which" id="which"><button type="button" data-side="out" aria-pressed="true"></button><button type="button" data-side="in" aria-pressed="false"></button></div>
+  <div class="frames" id="frames" data-side="out">
+    <figure class="out"><figcaption id="out-name"></figcaption><iframe id="out" title="The person outside"></iframe></figure>
+    <figure class="in"><figcaption id="in-name"></figcaption><iframe id="in" title="The place"></iframe></figure>
+  </div>
+</main>
+</body>
+</html>

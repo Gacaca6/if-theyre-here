@@ -51,7 +51,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #agent-app .ns-msg p:last-child { margin: 0; }
 #agent-app .ns-action-status, #agent-app .ns-devtoggle + *:empty { display: none; }
 #agent-app .ns-turn-status { opacity: 0.85; display: flex; align-items: center; gap: 0.6rem; }
-#agent-app .ns-inputbar, #agent-app .ns-chat form { display: flex; }
+#agent-app .ns-inputbar { border: 0; padding: 0; margin-top: 1.1rem; gap: 0.5rem; background: none; }
 #agent-app .ns-input { flex: 1 1 14rem; min-width: 0; height: 3.4rem; font: 500 1.12rem var(--card-font); color: var(--pen); background: var(--paper); border: 1.5px solid var(--print); border-radius: 3px; padding: 0 1rem; }
 #agent-app .ns-input::placeholder { color: oklch(0.45 0.06 262); font-weight: 400; opacity: 1; }
 #agent-app .ns-input:focus-visible { outline: 3px solid var(--pen); outline-offset: 1px; }
@@ -70,6 +70,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .starts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin-top: 0.7rem; }
 .starts button { background: none; border: 0; padding: 0.45rem 0; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; font-size: 1.02rem; }
 .starts button:hover { color: var(--pen); }
+#write:not([data-step="write"]) .starts { display: none; }
 .behind { margin-top: 1.1rem; font-size: 0.98rem; }
 .behind summary { cursor: pointer; width: fit-content; padding: 0.3rem 0; }
 .behind p { max-width: 50ch; margin: 0.5rem 0 1rem; }
@@ -89,9 +90,11 @@ dialog .choices { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; align-item
 @media (max-width: 860px) {
   #write { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-top: 1.2rem; }
   .lead { margin: 0.8rem 0 1.1rem; }
-  #write[data-step="sent"] .desk, #write[data-step="answered"] .desk { order: -1; }
-  #write:not([data-step="write"]) .lead, #write:not([data-step="write"]) .starts { display: none; }
-  .top nav { gap: 1rem; font-size: 0.95rem; }
+  /* Once there is something on the card, the card comes first and the helper sits under it. */
+  #write:not([data-step="write"]) .desk { order: -1; }
+  #write[data-step="filled"] :is(h1, .lead) { display: none; }
+  .top { flex-direction: column; gap: 0.35rem; }
+  .top nav { gap: 1.1rem; font-size: 0.95rem; white-space: nowrap; }
   .main { width: 100%; }
 }
 @media (max-width: 420px) {
@@ -99,3 +102,6 @@ dialog .choices { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; align-item
   .card .face { padding: 1.25rem 1.15rem; }
   .stamps { align-self: flex-end; }
 }
+
+.framed :is(.rehearsal, .top, .foot) { display: none; }
+.framed #write { padding-top: 1.2rem; }

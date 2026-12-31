@@ -9,7 +9,11 @@ export function tidy({ greeting, placeholder }) {
   const first = document.querySelector("#ns-msgs .ns-msg.bot");
   if (first) first.textContent = greeting;
   const input = document.getElementById("ns-input");
-  Object.assign(input, { placeholder, dir: "auto", autocomplete: "off" });
+  Object.assign(input, { dir: "auto", autocomplete: "off" });
+  // The runtime changes the hint while it works and after each answer, so ours is put back.
+  const hint = () => { if (input.placeholder !== placeholder) input.placeholder = placeholder; };
+  new MutationObserver(hint).observe(input, { attributeFilter: ["placeholder"] });
+  hint();
   input.setAttribute("aria-label", "Message to the helper");
   input.dataset.agentCheck = "input";
   document.getElementById("ns-send").dataset.agentCheck = "send";
@@ -41,7 +45,7 @@ export const ask = {
         const button = el("button", { type: "button", textContent: label, className: answer === "decline" ? "ghost" : "" });
         button.dataset.d = answer;
         button.addEventListener("click", () => {
-          buttons.replaceWith(el("div", { className: "ns-consent-done", textContent: answer === "decline" ? "Not asked." : "Asking…" }));
+          buttons.replaceWith(el("div", { className: "ns-consent-done", textContent: answer === "decline" ? "Not asked." : `You said: ${label}.` }));
           document.getElementById("ns-input").focus({ preventScroll: true });
           resolve(answer);
         }, { once: true });

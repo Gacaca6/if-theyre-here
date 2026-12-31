@@ -10,14 +10,15 @@
 <link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="card.css">
 <link rel="stylesheet" href="site.css">
+<script src="framed.js"></script>
 <script type="module" src="page.js"></script>
 </head>
 <body>
-<p class="rehearsal"><span><b>Rehearsal.</b> The flood, the four places and the people in them are invented.</span> <a href="both.html">See both sides</a></p>
+<p class="rehearsal"><span><b>Rehearsal.</b> The flood, the four places and the people in them are invented.</span></p>
 
 <header class="top">
   <a class="name" href="./">If They’re Here</a>
-  <nav><a href="try.html">Try to find out</a><a href="join.html">For shelters</a></nav>
+  <nav><a href="both.html">See both sides</a><a href="try.html">Try to find out</a><a href="join.html">For shelters</a></nav>
 </header>
 
 <main id="write" data-step="write">
@@ -50,15 +51,15 @@
             <p class="card-kind">Family message <span id="card-state">Not sent yet</span></p>
             <ol class="stamps" id="stamps" aria-label="The four places"></ol>
           </div>
-          <div class="row"><label for="f-name">To</label><input id="f-name" name="name" maxlength="80" placeholder="Their full name"><label for="f-age">about</label><input id="f-age" name="age" inputmode="numeric" maxlength="3" aria-label="Age, roughly"><span>years old</span></div>
-          <div class="row"><label for="f-aka">also written</label><input id="f-aka" name="aka" maxlength="240" placeholder="nicknames, other spellings"></div>
-          <div class="row"><label for="f-note">known by</label><input id="f-note" name="note" maxlength="140" placeholder="glasses, a scar, what they wore"></div>
+          <div class="row"><label for="f-name">To</label><input id="f-name" name="name" maxlength="80" placeholder="Their full name"><span class="keep"><label for="f-age">about</label><input id="f-age" name="age" inputmode="numeric" maxlength="3" aria-label="Age, roughly"><span>years old</span></span></div>
+          <div class="row"><label for="f-aka">also written</label><textarea id="f-aka" name="aka" class="one" rows="1" maxlength="240" placeholder="nicknames, other spellings"></textarea></div>
+          <div class="row"><label for="f-note">known by</label><textarea id="f-note" name="note" class="one" rows="1" maxlength="140" placeholder="glasses, a scar, their coat"></textarea></div>
           <div class="message">
             <label for="f-message">Message</label>
             <textarea id="f-message" name="message" maxlength="280" rows="3"></textarea>
             <div class="words" id="words"><ol aria-hidden="true"></ol><output for="f-message">25 words left</output></div>
           </div>
-          <div class="row"><label for="f-from">From</label><input id="f-from" name="from" maxlength="60" placeholder="Your name"><label for="f-is">their</label><input id="f-is" name="is" maxlength="40" placeholder="sister, friend"></div>
+          <div class="row"><label for="f-from">From</label><input id="f-from" name="from" maxlength="60" placeholder="Your name"><span class="keep grow"><label for="f-is">their</label><input id="f-is" name="is" maxlength="40" placeholder="sister, friend"></span></div>
         </div>
         <div class="face back" id="back" aria-live="polite">
           <p class="card-kind" id="back-to"></p>

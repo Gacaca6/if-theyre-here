@@ -4,6 +4,7 @@ import { PLACES } from "./core/ring.js";
 import { words } from "./core/names.js";
 import { desk } from "./page.js";
 import { ask, tidy } from "./helper-look.js";
+import { STORIES } from "./stories.js";
 
 const base = new URL("./", import.meta.url).href;
 const { engine } = await boot("#agent-app", { originUrl: base, sandboxWorkerUrl: `${base}runtime/sandbox-worker.js` });
@@ -13,6 +14,12 @@ tidy({
 });
 
 const input = document.getElementById("ns-input");
+const story = STORIES[new URLSearchParams(location.hash.slice(1)).get("story")];
+if (story) {
+  const button = Object.assign(document.createElement("button"), { type: "button", textContent: story.button });
+  button.dataset.say = story.say;
+  document.getElementById("starts").replaceChildren(button);
+}
 document.getElementById("starts").addEventListener("click", (event) => {
   const text = event.target.dataset?.say;
   if (!text) return;
