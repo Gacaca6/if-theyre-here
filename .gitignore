@@ -9,7 +9,10 @@ dist
 .vercel
 shots
 film/take
-film/audio
+film/sheet.jpg
+film/cues.json
+film/film.srt
+film/look*.jpg
 film/frames
 film/*.mp4
 film/*.wav

@@ -1,0 +1,63 @@
+name: Film, draw
+on:
+  workflow_dispatch:
+    inputs:
+      takes: { description: "Runs of the recorder, oldest first", required: true }
+      stills: { description: "Only these seconds, as one sheet", default: "" }
+permissions: { contents: read, actions: read }
+# Draws the film from the recordings: a sheet of stills to look at, or all of it in four parts.
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    steps: [ { id: p, run: "[ -n \"${{ inputs.stills }}\" ] && echo 'parts=[\"still\"]' >> $GITHUB_OUTPUT || echo 'parts=[\"0\",\"1\",\"2\",\"3\",\"4\",\"5\"]' >> $GITHUB_OUTPUT" } ]
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { matrix: { part: "${{ fromJson(needs.plan.outputs.parts) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          for run in ${{ inputs.takes }}; do rm -rf one; gh run download $run -n take -D one; mkdir -p film/take; for d in one/*/; do rm -rf film/take/$(basename $d); done; cp -r one/. film/take/; done
+          npm i --no-save playwright-core@1 > /dev/null; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; pip install -q pillow
+      - if: matrix.part == 'still'
+        run: |
+          node film/render.mjs still ${{ inputs.stills }} && python film/sheet.py; mkdir -p out; cp film/sheet.jpg film/cues.json out/
+      - if: matrix.part != 'still'
+        run: |
+          n=600; from=$(( ${{ matrix.part }} * n )); node film/render.mjs $from $((from + n)); mkdir -p out; cp film/cues.json out/
+          ls film/frames | head -1 | grep -q jpg && ffmpeg -y -v error -framerate 30 -start_number $from -i film/frames/%05d.jpg -c:v libx264 -preset medium -crf 14 -pix_fmt yuv420p out/part-${{ matrix.part }}.mp4 || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.part }}", path: out, retention-days: 5 }
+  join:
+    needs: draw
+    if: inputs.stills == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with: { pattern: out-*, merge-multiple: true, path: out }
+      - run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; pip install -q numpy soundfile pillow
+          cp out/cues.json film/; python film/sound.py
+          for f in out/part-*.mp4; do echo "file '$PWD/$f'"; done > list.txt; cat list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -i film/mix.wav -c:v libx264 -preset slow -crf 19 -tune animation -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart done.mp4
+          rate=$(python -c "import json;print(int(9.2*8*1000/json.load(open('film/cues.json'))['end']-130))")
+          ls -la done.mp4; if [ $(stat -c%s done.mp4) -gt 9700000 ]; then for p in 1 2; do ffmpeg -y -v error -i done.mp4 -c:v libx264 -preset slow -b:v ${rate}k -pass $p -tune animation -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart upload.mp4; done; else cp done.mp4 upload.mp4; fi
+          ffprobe -v error -show_entries format=duration,size:stream=width,height,avg_frame_rate -of csv=p=0 upload.mp4; ffmpeg -i upload.mp4 -af ebur128 -f null - 2>&1 | tail -9 | grep -E "I:|LRA:"
+          mkdir -p final; mv upload.mp4 film/film.srt film/cues.json final/; mkdir s; ffmpeg -v error -i final/upload.mp4 -vf "fps=1/2,scale=480:-1,tile=8x7" -frames:v 1 final/sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with: { name: film, path: final, retention-days: 14, compression-level: 0 }
+  heard:
+    needs: join
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: film }
+      - run: pip install -q faster-whisper && python -c "from faster_whisper import WhisperModel as W; [print(round(s.start,1), s.text) for s in W('small.en',compute_type='int8').transcribe('upload.mp4')[0]]"

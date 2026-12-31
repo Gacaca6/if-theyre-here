@@ -167,7 +167,7 @@ const clips = {
     await man.done();
   },
   async guess() {
-    const it = await shoot("guess", DESK, `${FINDER}/try.html`);
+    const it = await shoot("guess", { ...DESK, viewport: { width: 1280, height: 900 } }, `${FINDER}/try.html`);
     it.mark("start");
     await wait(500);
     await it.press("Write to both, for real");
