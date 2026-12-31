@@ -20,7 +20,7 @@ npm test              # names, sealing, and who may read what
 npm run journey       # 20 checks against the running sites
 ```
 
-Without an AI key, a few fixed lines stand in for the helper so the pages can be looked at. Set `MODEL_KEY`, and `MODEL_URL` and `MODEL_NAME` if you like, for a real one.
+Without an AI key, a few fixed lines stand in for the helper so the pages can be looked at. For a real one set `GROQ_KEY` or `OPENROUTER_KEY`, which both have free plans (`src/models.js`), or `MODEL_KEY` with `MODEL_URL` and `MODEL_NAME` for your own.
 
 Good pages to start with: `/both.html` shows the person outside and the person inside next to each other. `/try.html` writes to somebody who is there and somebody who isn’t, and lays the answers side by side.
 

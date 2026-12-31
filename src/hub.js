@@ -3,6 +3,7 @@ import { FINDER, PLACES } from "./ring.js";
 import { body, json, open, scene } from "./http.js";
 import { hash, sign } from "./sign.js";
 import { isPublicKey, seal } from "./seal.js";
+import { ask } from "./models.js";
 
 const MODEL = "alibaba/qwen3.8-flash";
 
@@ -52,26 +53,16 @@ async function chat(request, finder) {
   const sent = await body(request, 120_000);
   if (!Array.isArray(sent?.messages)) return json({ error: { message: "Send messages." } }, 400, open);
   const day = new Date().toISOString().slice(0, 10);
-  if (!finder.model.key || !(await finder.meter(day, await hash(`${finder.who(request)}:${day}`)))) return say(NO_MORE, sent.stream);
-  try {
-    const response = await fetch(`${finder.model.url}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${finder.model.key}` },
-      body: JSON.stringify({
-        model: finder.model.name || MODEL, messages: sent.messages, max_tokens: 900, temperature: 0.3, stream: !!sent.stream,
-        ...(sent.tools?.length ? { tools: sent.tools, tool_choice: "auto" } : {}),
-      }),
-      signal: AbortSignal.timeout(50_000),
-    });
-    if (!response.ok) throw new Error(`${response.status} ${(await response.text()).slice(0, 200)}`);
-    return new Response(response.body, { headers: { ...open, "Content-Type": response.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store" } });
-  } catch (error) {
-    console.error("Model", error.message);
-    return say(NO_MORE, sent.stream);
-  }
+  if (!finder.models.length || !(await finder.meter(day, await hash(`${finder.who(request)}:${day}`)))) return say(NO_MORE, sent.stream);
+  const response = await ask(finder.models, {
+    messages: sent.messages, max_tokens: 700, temperature: 0.3, stream: !!sent.stream,
+    ...(sent.tools?.length ? { tools: sent.tools, tool_choice: "auto" } : {}),
+  });
+  if (!response) return say(NO_MORE, sent.stream);
+  return new Response(response.body, { headers: { ...open, "Content-Type": response.headers.get("Content-Type") || "application/json", "Cache-Control": "no-store" } });
 }
 
-/** Answer one request to the finder. `finder` is { signingKey, model: { url, key, name }, meter(day, who), who(request) }. */
+/** Answer one request to the finder. `finder` is { signingKey, models: [{ url, key, model, extra }], meter(day, who), who(request) }. */
 export async function finderApi(request, finder) {
   const url = new URL(request.url);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: open });

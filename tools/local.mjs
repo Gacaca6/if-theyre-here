@@ -1,12 +1,13 @@
 // Runs all five sites on this computer, with a real Postgres inside this one process:
 //   node tools/build.mjs local && node tools/local.mjs
-// The helper answers from a small script unless MODEL_KEY is set.
+// The helper answers from a small script unless a key is set (see src/models.js).
 import { createServer } from "node:http";
 import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PGlite } from "@electric-sql/pglite";
 import { finderApi } from "../src/hub.js";
+import { models } from "../src/models.js";
 import { placeApi } from "../src/place.js";
 import { FINDER, PLACES } from "../src/ring.js";
 import { GuestList, Inbox, countCall, finderSetup, placeSetup } from "../src/store.js";
@@ -28,7 +29,7 @@ export const as = (user) => (text, values = []) => db.transaction(async (one) =>
 const who = (request) => request.headers.get("x-who") || "local";
 const finder = {
   signingKey: keys.finder, who, meter: (day, person) => countCall(as("finder_door"), day, person),
-  model: { url: process.env.MODEL_URL || "https://api.otari.ai/api/v1", key: process.env.MODEL_KEY, name: process.env.MODEL_NAME },
+  models: models(process.env),
 };
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".hocon": "text/plain", ".png": "image/png" };
 
@@ -63,7 +64,7 @@ function site(folder, port, api) {
 
 const portOf = (url) => Number(new URL(url).port);
 site("finder", portOf(FINDER.url), async (request) => {
-  if (!finder.model.key && request.method === "POST" && request.url.includes("/v1/chat")) return standIn(await request.json());
+  if (!finder.models.length && request.method === "POST" && request.url.includes("/v1/chat")) return standIn(await request.json());
   return finderApi(request, finder);
 });
 for (const place of PLACES) {
