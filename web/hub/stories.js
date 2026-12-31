@@ -3,7 +3,7 @@ export const STORIES = {
     text: "Write to Elena as her brother. Then open the card as Jelena, which is how the volunteer spelled her name, and choose whether to answer.",
     out: "Danilo, looking for his sister", in: "Jelena, in the school gym", place: "school", slip: "ELNA-34MK",
     button: "I’m looking for my sister",
-    say: "My sister Elena Marković was in the lower town when the flood came. She is 34. Tell her we are all at Aunt Vera's and Mum is fine. I'm Danilo.",
+    say: "My sister Elena Marković was in the lower town when the flood came. She is 34. Tell her we are all at Aunt Vera's and Mum is fine. I'm Danilo, her brother.",
   },
   not: {
     text: "Peter is in none of the four places. His friend gets exactly the same answer as Danilo did.",

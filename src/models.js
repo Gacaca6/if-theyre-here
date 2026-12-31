@@ -6,7 +6,7 @@ const OPENROUTER = { name: "OpenRouter", url: "https://openrouter.ai/api/v1", ke
 export const FREE = [
   { from: GROQ, model: "openai/gpt-oss-120b", extra: { reasoning_effort: "low" } },
   { from: GROQ, model: "qwen/qwen3.8-27b", extra: { reasoning_effort: "none" } },
-  { from: GROQ, model: "openai/gpt-oss-20b", extra: { reasoning_effort: "low" } },
+  // Not gpt-oss-20b: in our tests it wrote over parts of the card that were already right.
   // "deny" leaves out every company that would keep or train on what people write.
   { from: OPENROUTER, model: "google/gemma-4-31b-it:free", extra: { provider: { data_collection: "deny" } } },
 ];
@@ -19,12 +19,15 @@ export function models(env) {
 
 /**
  * Send the chat to the first model that takes it. Returns its response, or null if none did.
+ * When all are busy and one says it will be free within seconds, wait for it once.
  * `ends` is when to stop trying, so a visitor is never left waiting.
  */
-export async function ask(list, chat, { get = fetch, ends = Date.now() + 45_000 } = {}) {
-  for (const { url, key, model, extra } of list) {
+export async function ask(list, chat, { get = fetch, ends = Date.now() + 45_000, rest = (ms) => new Promise((done) => setTimeout(done, ms)) } = {}) {
+  let soonest = null;
+  const one = async (choice) => {
+    const { url, key, model, extra } = choice;
     const left = ends - Date.now();
-    if (left < 2000) break;
+    if (left < 2000) return null;
     try {
       const response = await get(`${url}/chat/completions`, {
         method: "POST",
@@ -33,11 +36,20 @@ export async function ask(list, chat, { get = fetch, ends = Date.now() + 45_000 
         signal: AbortSignal.timeout(left),
       });
       if (response.ok) return response;
+      const free = Number(response.headers.get("retry-after"));
+      if (response.status === 429 && free > 0 && free <= 15 && (!soonest || free < soonest.free)) soonest = { free, choice };
       // Only the number is logged: some services repeat the request in their error text.
       console.error("Model", model, response.status);
     } catch (error) {
       console.error("Model", model, error.name);
     }
+    return null;
+  };
+  for (const choice of list) {
+    const response = await one(choice);
+    if (response) return response;
   }
-  return null;
+  if (!soonest) return null;
+  await rest(soonest.free * 1000 + 300);
+  return one(soonest.choice);
 }

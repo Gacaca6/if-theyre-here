@@ -50,7 +50,7 @@ The usual way to protect a secret from a clever question is to tell the AI not t
 
 Every site publishes an agent network with the open standard from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), so each has a manifest that any other site’s agent can read.
 
-- **Finder** (`web/hub`): a card helper that writes on the card where you can see it, a spelling helper that thinks of other ways a name is written, and the four places as partners. Sending the card needs the visitor’s own click.
+- **Finder** (`web/hub`): a card helper that writes on the card where you can see it, and the four places as partners. Sending the card needs the visitor’s own click.
 - **Each place** (`web/place`): a front desk that answers other sites with public facts only, reads an opened card aloud in the guest’s language, and drafts a reply that the guest sends.
 
 A visitor may use their own AI key. It stays in their browser and never reaches our server.

@@ -58,11 +58,13 @@ export class Desk {
       document.dispatchEvent(new CustomEvent("step"));
       if (matchMedia("(max-width: 860px)").matches) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
     }
+    const replaced = {};
     for (const name of FIELDS) {
       if (given[name] === undefined || given[name] === null) continue;
       const text = Array.isArray(given[name]) ? given[name].join(", ") : String(given[name]);
       const field = form.elements[name];
       if (field.value === text) continue;
+      if (field.value && !text.includes(field.value)) replaced[name === "is" ? "visitor_is_their" : name] = field.value;
       const steps = calm || document.hidden ? 1 : Math.min(14, text.length);
       for (let i = 1; i <= steps; i += 1) {
         field.value = text.slice(0, Math.ceil((text.length * i) / steps));
@@ -71,20 +73,24 @@ export class Desk {
       }
     }
     this.changed();
-    return this.view();
+    // Shown to the helper, so that a detail it left out by mistake can go back on the card.
+    return { ...this.view(), ...(Object.keys(replaced).length ? { youWroteOver: replaced, check: "If any of that was still right, write it back." } : {}) };
   }
 
   /** What the helper may know. A reply's words stay on the card: they never go to the model. */
   view() {
-    const draft = this.draft();
-    const { reason, field } = checkDraft(draft);
+    const { is, ...draft } = this.draft();
+    const { reason, field } = checkDraft({ ...draft, is });
     return {
       ok: true,
       stage: this.state.reply ? "a reply has come, and the visitor can read it on the card" : this.state.sent ? "sent, waiting" : "writing",
-      card: draft,
+      card: { ...draft, visitor_is_their: is },
       wordsUsed: countWords(draft.message),
       wordsAllowed: MOST_WORDS,
       stillMissing: this.state.sent ? null : reason ? { field, reason } : null,
+      // Only on paper so far: a model once told a visitor that an unsent message had arrived.
+      delivered: this.state.sent ? "all four places have it" : "no, nothing has been sent to anyone",
+      ...(draft.name && !draft.aka.length && !this.state.sent ? { doNow: "aka is empty. If this name has other likely spellings, write them there." } : {}),
       places: PLACES.map(({ name, kind }) => ({ name, kind })),
       answerEveryPlaceGives: this.state.sent ? ANSWER : null,
     };

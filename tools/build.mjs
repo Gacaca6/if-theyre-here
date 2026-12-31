@@ -92,7 +92,7 @@ for (const place of PLACES) {
   const about = ABOUT[place.id];
   site(place.id, "web/place", place.network, {
     ID: place.id, NAME: place.name, KIND: place.kind, URL: place.url, NETWORK: place.network, FINDER_URL: FINDER.url,
-    LINE: about.line, FACTS: JSON.stringify(about), THEME: about.theme,
+    LINE: about.line, HELPS_US: about.helpsUs, FACTS: JSON.stringify(about), THEME: about.theme,
   });
 }
 console.log("Built", PLACES.length + 1, "sites.");
