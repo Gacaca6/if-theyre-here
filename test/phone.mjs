@@ -50,7 +50,10 @@ async function look(what) {
 }
 
 try {
-  const made = await drive("POST", "", { capabilities: { alwaysMatch: wants } });
+  let made;
+  for (let i = 0; !made; i += 1) {
+    made = await drive("POST", "", { capabilities: { alwaysMatch: wants } }).catch(async (error) => { console.log("not ready:", error.message); if (i === 4) throw error; await pause(10_000); return null; });
+  }
   session = `/${made.sessionId}`;
   console.log(made.capabilities.browserName, made.capabilities.browserVersion);
   const scene = `phone-${phone}-${Date.now().toString(36)}`;
